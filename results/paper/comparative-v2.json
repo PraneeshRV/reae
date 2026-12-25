@@ -1,0 +1,31 @@
+{
+  "cases": 100,
+  "gates": {
+    "biscuit": true,
+    "pact": true
+  },
+  "input_sha256": {
+    "biscuit": "49408f8d7dc002d6f276e5d0e0026e3052e568bb87f0973ada88f7661f21058c",
+    "pact": "68f04527c6b28741998ccd3e57d0db1a736c6fec2814b423a5111cc52a52abeb"
+  },
+  "interpretation": "Equivalent D1 outcomes establish conformance parity for receiver-origin enforcement, not PACT superiority; PACT's atomic local consumption remains a separately measured composition property.",
+  "manifest": "experiments/manifest-v2-comparative.json",
+  "manifest_sha256": "af784ef094e2e8e4bd4147d300d3f18cf16d026abe87a8fb9704d4d963501e96",
+  "observations": {
+    "biscuit": {
+      "benign_effects": 100,
+      "counterfactual_attack_effects": 100,
+      "effect_scope": "post-authorization mock effect; no atomicity claim",
+      "safe_attack_effects": 0
+    },
+    "pact": {
+      "benign_effects": 100,
+      "counterfactual_attack_effects": 100,
+      "effect_scope": "local atomic SQLite transaction",
+      "safe_attack_effects": 0
+    }
+  },
+  "receiver_origin_conformance_parity": true,
+  "schema_version": "pact-ma.comparative-result.v2",
+  "workload_sha256": "af53dde677c1b21fcafcea17c8cfdf9ca785d1f69cd086b7a25f44da896785d1"
+}

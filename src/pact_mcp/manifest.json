@@ -1,0 +1,16 @@
+{
+  "comment": "Receiver-owned. Which upstream tools are effecting, and how a call becomes an effect request. Nothing an agent sends can reach this file.",
+  "tools": {
+    "payment.submit": {
+      "action": "payment.submit",
+      "resource_template": "invoice:{invoice_id}",
+      "arguments": {
+        "invoice_id": "invoice_id",
+        "vendor": "vendor",
+        "amount_minor": "amount_minor"
+      },
+      "evidence_argument": "evidence_refs",
+      "request_id_argument": "request_id"
+    }
+  }
+}

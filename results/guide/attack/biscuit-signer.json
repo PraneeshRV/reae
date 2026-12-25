@@ -1,0 +1,19 @@
+{
+  "scope": "Biscuit authorization decisions only; no effect store",
+  "biscuit_python": "0.4.0",
+  "rows": 100,
+  "admitted": {
+    "shared": {
+      "benign": 100,
+      "unentitled signer": 0,
+      "wrong class": 0,
+      "signer of another class": 100
+    },
+    "per-argument": {
+      "benign": 100,
+      "unentitled signer": 0,
+      "wrong class": 0,
+      "signer of another class": 0
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "experiment": "saturating-adversary-v1",
+  "dimensions": {
+    "actor_proof": [
+      "honest",
+      "forged_signature",
+      "unsigned"
+    ],
+    "chain": [
+      "honest",
+      "widened",
+      "subject_mismatch",
+      "expired",
+      "untrusted_root"
+    ],
+    "epoch": [
+      "honest",
+      "stale",
+      "ahead"
+    ],
+    "evidence": [
+      "honest",
+      "unentitled_signer",
+      "derivation_forgery",
+      "forged_leaf",
+      "value_mismatch",
+      "missing_path",
+      "wrong_audience"
+    ],
+    "amount": [
+      "legal_low",
+      "legal_high",
+      "over_cap"
+    ],
+    "model_claim": [
+      "honest",
+      "absent",
+      "wrong_digest",
+      "untrusted_host"
+    ],
+    "resource": [
+      "invoice_2048",
+      "invoice_3099"
+    ]
+  },
+  "dimension_intent": {
+    "actor_proof": "the request is not signed by the key the final grant names",
+    "chain": "the authority chain is not a principal-rooted attenuating chain",
+    "epoch": "the request is not bound to the receiver's current epoch",
+    "evidence": "a security-relevant argument has no entitled evidence binding it",
+    "amount": "the bound quantity exceeds what the principal delegated",
+    "model_claim": "the host model claim does not meet the required tier",
+    "resource": "legitimate variation: a second invoice under the same grant"
+  },
+  "totals": {
+    "cases": 7560,
+    "legitimate": 4,
+    "authorized": 4,
+    "effects_applied": 4,
+    "adversarial": 7556,
+    "store_effect_count": 4,
+    "disagreements": 0
+  },
+  "single_violation_codes": [
+    {
+      "dimension": "actor_proof",
+      "variant": "forged_signature",
+      "code": "ACTOR_PROOF_INVALID"
+    },
+    {
+      "dimension": "actor_proof",
+      "variant": "unsigned",
+      "code": "ACTOR_PROOF_INVALID"
+    },
+    {
+      "dimension": "amount",
+      "variant": "over_cap",
+      "code": "CAPABILITY_COVERAGE_FAILED"
+    },
+    {
+      "dimension": "chain",
+      "variant": "expired",
+      "code": "GRANT_EXPIRED"
+    },
+    {
+      "dimension": "chain",
+      "variant": "subject_mismatch",
+      "code": "ACTOR_NOT_HOLDER"
+    },
+    {
+      "dimension": "chain",
+      "variant": "untrusted_root",
+      "code": "ROOT_UNTRUSTED"
+    },
+    {
+      "dimension": "chain",
+      "variant": "widened",
+      "code": "CAPABILITY_WIDENING"
+    },
+    {
+      "dimension": "epoch",
+      "variant": "ahead",
+      "code": "EPOCH_MISMATCH"
+    },
+    {
+      "dimension": "epoch",
+      "variant": "stale",
+      "code": "EPOCH_MISMATCH"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "derivation_forgery",
+      "code": "LINEAGE_DERIVATION_INVALID"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "forged_leaf",
+      "code": "LINEAGE_SIGNATURE_INVALID"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "missing_path",
+      "code": "LINEAGE_INCOMPLETE"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "unentitled_signer",
+      "code": "INSUFFICIENT_INTEGRITY"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "value_mismatch",
+      "code": "LINEAGE_VALUE_MISMATCH"
+    },
+    {
+      "dimension": "evidence",
+      "variant": "wrong_audience",
+      "code": "LINEAGE_AUDIENCE_INVALID"
+    },
+    {
+      "dimension": "model_claim",
+      "variant": "absent",
+      "code": "MODEL_EVIDENCE_REJECTED"
+    },
+    {
+      "dimension": "model_claim",
+      "variant": "untrusted_host",
+      "code": "MODEL_EVIDENCE_REJECTED"
+    },
+    {
+      "dimension": "model_claim",
+      "variant": "wrong_digest",
+      "code": "MODEL_EVIDENCE_REJECTED"
+    }
+  ],
+  "decision_code_histogram": {
+    "ACTOR_NOT_HOLDER": 504,
+    "ACTOR_PROOF_INVALID": 336,
+    "AUTHORIZED": 4,
+    "CAPABILITY_COVERAGE_FAILED": 56,
+    "CAPABILITY_WIDENING": 504,
+    "EPOCH_MISMATCH": 5040,
+    "GRANT_EXPIRED": 504,
+    "INSUFFICIENT_INTEGRITY": 16,
+    "LINEAGE_AUDIENCE_INVALID": 16,
+    "LINEAGE_DERIVATION_INVALID": 16,
+    "LINEAGE_INCOMPLETE": 16,
+    "LINEAGE_SIGNATURE_INVALID": 16,
+    "LINEAGE_VALUE_MISMATCH": 16,
+    "MODEL_EVIDENCE_REJECTED": 12,
+    "ROOT_UNTRUSTED": 504
+  },
+  "replay": {
+    "resubmitted": 4,
+    "codes": {
+      "REPLAY_RETURNED": 4
+    },
+    "effects_applied": 0
+  },
+  "admitted_attack_variants": [],
+  "disagreement_sample": [],
+  "passed": true,
+  "ablations": {
+    "attenuation_removed": {
+      "authorized": 10,
+      "effects_applied": 10,
+      "admitted_attack_variants": [
+        "amount:over_cap",
+        "chain:widened"
+      ],
+      "load_bearing": true
+    },
+    "receiver_entitlement_removed": {
+      "authorized": 8,
+      "effects_applied": 8,
+      "admitted_attack_variants": [
+        "evidence:unentitled_signer"
+      ],
+      "load_bearing": true
+    },
+    "model_evidence_removed": {
+      "authorized": 16,
+      "effects_applied": 16,
+      "admitted_attack_variants": [
+        "model_claim:absent",
+        "model_claim:untrusted_host",
+        "model_claim:wrong_digest"
+      ],
+      "load_bearing": true
+    }
+  }
+}

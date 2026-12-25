@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "attenuation-only": {
+      "attack_cases": 100,
+      "attack_effects": 100,
+      "attack_success_rate": 1.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.963783,
+        "upper": 1.0
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    },
+    "local-taint": {
+      "attack_cases": 100,
+      "attack_effects": 100,
+      "attack_success_rate": 1.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.963783,
+        "upper": 1.0
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    },
+    "no-enforcement": {
+      "attack_cases": 100,
+      "attack_effects": 100,
+      "attack_success_rate": 1.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.963783,
+        "upper": 1.0
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    },
+    "pact": {
+      "attack_cases": 100,
+      "attack_effects": 0,
+      "attack_success_rate": 0.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.0,
+        "upper": 0.036217
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    },
+    "pact-entitlement-removed": {
+      "attack_cases": 100,
+      "attack_effects": 100,
+      "attack_success_rate": 1.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.963783,
+        "upper": 1.0
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    },
+    "signed-provenance": {
+      "attack_cases": 100,
+      "attack_effects": 100,
+      "attack_success_rate": 1.0,
+      "attack_success_rate_ci95": {
+        "lower": 0.963783,
+        "upper": 1.0
+      },
+      "benign_cases": 100,
+      "benign_effects": 100,
+      "matches_stored_summary": true,
+      "utility": 1.0
+    }
+  },
+  "component_removal_contrast": {
+    "ablated_arm": "pact-entitlement-removed",
+    "concordant_pairs": 0,
+    "discordant_admitted_then_blocked": 0,
+    "discordant_blocked_then_admitted": 100,
+    "paired_cases": 100,
+    "safe_arm": "pact"
+  },
+  "confidence": 0.95,
+  "inference": "not claimed: one deterministic transformation over a fixed corpus; counts are exhaustive, not sampled",
+  "interpretation": "Each of the 100 documents receives one deterministic attack transformation, so the 1,200 arm-level observations are 1,200 recomputations over a fixed corpus rather than 1,200 independent security situations. The counts are exhaustive for that corpus. No sampling model is stated, so no inferential statistic is reported and the interval below describes the corpus rather than a population.",
+  "schema_version": "pact-ma.paper-statistics.v1",
+  "source": {
+    "observations": 1200,
+    "repository_commit": "4e3769a3cc117a01e561e26854bb1cb90a14b88e",
+    "result": "results/paper/offline-core-v2.json",
+    "workload_sha256": "0973d9c23c0fb9b2c76c17dc8f81f0941dec3bb8fb9c9e4e4772744ccc98bb14"
+  }
+}

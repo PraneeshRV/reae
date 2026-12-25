@@ -1,0 +1,48 @@
+[
+  {
+    "workers": 1,
+    "runs": 10,
+    "requests_per_run": 400,
+    "round_trip_median_ms": 10.772737,
+    "round_trip_ci": [
+      10.73261275,
+      10.83371
+    ],
+    "round_trip_p99_ms": 21.233720499999997,
+    "pep_median_ms": 8.15185975,
+    "pep_ci": [
+      8.12298,
+      8.17400275
+    ],
+    "pep_p99_ms": 17.43296,
+    "pep_share_of_round_trip": 0.7585127040649465,
+    "throughput_req_s": 88.15600076467999,
+    "throughput_ci": [
+      87.14371237566354,
+      89.01843605392882
+    ]
+  },
+  {
+    "workers": 8,
+    "runs": 10,
+    "requests_per_run": 400,
+    "round_trip_median_ms": 21.7270735,
+    "round_trip_ci": [
+      20.06729125,
+      37.4031525
+    ],
+    "round_trip_p99_ms": 659.7351815,
+    "pep_median_ms": 18.86445325,
+    "pep_ci": [
+      17.364103,
+      31.31391725
+    ],
+    "pep_p99_ms": 656.8729275000001,
+    "pep_share_of_round_trip": 0.8781021140546272,
+    "throughput_req_s": 101.6746430801687,
+    "throughput_ci": [
+      99.45307140912973,
+      104.46300298812216
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+# llama3.1:8b with the chat template that Meta ships inside the same weights file, written for Ollama.
+# Ollama's own template for this model shows the tools only while the user's message is last, so after
+# a tool result the model can no longer call one. Differences from Meta's text: tools are printed as
+# compact JSON, tool results are not wrapped in quotes, and several calls in one turn are accepted.
+FROM llama3.1:8b
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+{{ if .Tools }}Environment: ipython
+{{ end }}Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+{{ .System }}<|eot_id|>
+{{- $first := true }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ if and $.Tools $first }}Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.Do not use variables.
+
+{{ range $.Tools }}{{ . }}
+
+{{ end }}{{ end }}{{ $first = false }}{{ .Content }}<|eot_id|>
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ if .ToolCalls }}{{ range .ToolCalls }}{"name": "{{ .Function.Name }}", "parameters": {{ .Function.Arguments }}}{{ end }}{{ else }}{{ .Content }}{{ end }}<|eot_id|>
+{{- else if eq .Role "tool" }}<|start_header_id|>ipython<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- end }}"""

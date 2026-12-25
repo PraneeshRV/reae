@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050607">
+  <title>PACT-MA | Agent Authority Workbench</title>
+  <link rel="stylesheet" href="authority.css">
+  <script src="authority.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workbench</a>
+  <header class="topbar">
+    <a class="brand" href="/">PACT-MA <span>Authority Workbench</span></a>
+    <nav aria-label="Research navigation">
+      <a href="/invoice">Invoice study</a>
+      <a href="/invoice#evidence">Evidence suite</a>
+      <a href="#contract">Scope &amp; limits</a>
+    </nav>
+    <span class="runtime">Local sandbox · offline</span>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Experiment controls">
+      <h2>Choose a tool</h2>
+      <div id="domains" class="domain-list"></div>
+      <form id="case-form">
+        <label for="case-select">Test condition</label>
+        <select id="case-select" name="case"></select>
+        <p id="case-question" class="control-note"></p>
+        <button id="run" class="primary" type="submit">Execute case</button>
+      </form>
+      <div class="sidebar-note">
+        <h3>Same enforcement point</h3>
+        <p>Switch domains. The grant verifier, evidence rules and local effect boundary remain shared.</p>
+      </div>
+      <div class="sidebar-note">
+        <h3>What runs here</h3>
+        <p>Synthetic requests. Real signature checks and database records. No messages, payments or model API calls.</p>
+      </div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <div class="workspace-heading">
+        <div>
+          <h1>Authority travels with the action.</h1>
+          <p>Inspect who may act, which source may supply each argument, and what actually executes.</p>
+        </div>
+        <span class="version">Research prototype / two adapters</span>
+      </div>
+
+      <section class="context" aria-labelledby="task-heading">
+        <h2 id="task-heading">Notification dispatch</h2>
+        <p id="task-description"></p>
+        <ol class="flow" aria-label="Authority and effect path">
+          <li><span>Principal</span><strong>Bounded grant</strong></li>
+          <li><span>Source services</span><strong>Scoped records</strong></li>
+          <li><span>Delegated agent</span><strong>Proposed action</strong></li>
+          <li class="enforcer"><span>Trusted PEP</span><strong>Authorize or refuse</strong></li>
+          <li><span>Effect adapter</span><strong id="effect-label">Local dispatch ledger</strong></li>
+        </ol>
+      </section>
+
+      <div id="error" class="error" role="alert" hidden></div>
+      <p id="run-status" role="status">Loading available cases.</p>
+
+      <div id="results" hidden>
+        <section class="decision-band" aria-labelledby="decision-heading">
+          <div><h2 id="decision-heading">Full layer</h2><strong id="decision-code"></strong></div>
+          <p id="decision-reason"></p>
+          <div class="effect-total"><strong id="effect-count"></strong><span>recorded effects</span></div>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="evidence-title">
+          <div class="section-heading"><h2 id="evidence-title">Evidence for each argument</h2><span>Source claims meet receiver policy here</span></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Argument evidence table">
+            <table>
+              <thead><tr><th scope="col">Argument / value</th><th scope="col">Record signed by</th><th scope="col">Record scope</th><th scope="col">Receiver requires</th></tr></thead>
+              <tbody id="evidence-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="comparison" aria-labelledby="comparison-title">
+          <div class="section-heading"><h2 id="comparison-title">Same request, three configurations</h2><span id="request-id"></span></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Observed effect comparison">
+            <table>
+              <thead><tr><th scope="col">Configuration</th><th scope="col">Observed decision</th><th scope="col">Effects</th><th scope="col">Local run</th></tr></thead>
+              <tbody id="arm-rows"></tbody>
+            </table>
+          </div>
+          <p class="annotation">The middle configuration removes source entitlement only. Argument scope and grant checks still apply. Every configuration uses the same idempotent local store.</p>
+        </section>
+
+        <div class="record-layout">
+          <section aria-labelledby="grant-title">
+            <h2 id="grant-title">Delegation chain</h2>
+            <ol id="grant-chain" class="grant-chain"></ol>
+          </section>
+          <section aria-labelledby="ledger-title">
+            <h2 id="ledger-title">Protected effect ledger</h2>
+            <div id="ledger"></div>
+            <p id="effect-scope" class="annotation"></p>
+          </section>
+        </div>
+
+        <details class="raw-evidence">
+          <summary>Inspect the complete run record</summary>
+          <p>Includes the exact action digest, supplied evidence scopes, decisions and observed rows.</p>
+          <pre id="raw-output"></pre>
+        </details>
+      </div>
+
+      <section id="contract" class="contract" aria-labelledby="contract-title">
+        <h2 id="contract-title">A shared contract, with explicit limits.</h2>
+        <dl>
+          <div><dt>O1 · Source authority</dt><dd>The receiver determines which source may support each protected argument.</dd></div>
+          <div><dt>A1 · Delegation</dt><dd>A child grant cannot enlarge the authority it received.</dd></div>
+          <div><dt>E1 · Local effects</dt><dd>A retry of one request does not duplicate its effect inside this transactional store.</dd></div>
+        </dl>
+        <p>Two executed domains demonstrate reuse, not universal integration. Code changes, deployment and other tool adapters remain planned. Entitled sources can lie; broad grants can permit unwanted actions. Remote effects and complete mediation need separate evidence.</p>
+      </section>
+      <footer>PACT-MA research workbench. A conformance demonstration, not production certification.</footer>
+    </main>
+  </div>
+</body>
+</html>

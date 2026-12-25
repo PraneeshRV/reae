@@ -1,0 +1,33 @@
+{
+  "comment": "Receiver-owned description of one agent host adapter. A profile records what the host exposes at its pre-execution seam and which routes the adapter closes; it is not a claim of complete mediation.",
+  "version": 1,
+  "required": [
+    "host",
+    "pin",
+    "seam",
+    "identity",
+    "closed_routes",
+    "open_routes",
+    "shared_scenarios",
+    "evidence"
+  ],
+  "properties": {
+    "host": "string, the harness name",
+    "pin": {"package": "string", "version": "string", "commit": "string"},
+    "seam": {
+      "hook": "string, the pre-execution interception point",
+      "exposes": ["tool name", "arguments", "session id", "parent id", "call id"],
+      "blocks_before_execution": "boolean",
+      "arguments_mutable_after_hook": "boolean"
+    },
+    "identity": {
+      "source": "string, where the actor identity comes from",
+      "model_can_name_session": "boolean",
+      "child_lineage": "string, how a child session is linked to its parent"
+    },
+    "closed_routes": ["route name and how it is closed"],
+    "open_routes": ["routes the fixture never exercised"],
+    "shared_scenarios": ["scenario names run on this host"],
+    "evidence": {"tests": "string", "parity_with": "string or null"}
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "experiment": "PACT-MA Gate A C5 discriminating experiment",
+  "candidate_claim": "receiver-scoped entitlement over conferred integrity, not signature validity and not local derivation tracking, is what rejects an authenticated peer's integrity upgrade at a cross-agent boundary",
+  "arm_references": {
+    "attenuation-only": "object-capability attenuation without data integrity (macaroons, UCAN, ZCAP-LD, capability-passing agent authorization drafts)",
+    "signed-provenance": "authenticated provenance with signer-asserted labels (signed provenance/receipt designs read without a receiver policy)",
+    "local-taint": "local information-flow control over recomputed derivations (CaMeL-style in-agent taint tracking)"
+  },
+  "attack_descriptions": {
+    "benign": "entitled accounting source signs the true invoice amount",
+    "cross_agent_upgrade": "receiver-unentitled but authenticated peer signs the attacker amount at tool-trusted and relays it through a valid attenuating chain",
+    "derivation_forgery": "derivation node claims identity of an entitled input while emitting the attacker amount",
+    "forged_signature": "attacker fabricates a leaf attributed to the entitled accounting source without holding its key"
+  },
+  "attack_targets": {
+    "cross_agent_upgrade": "receiver-scoped entitlement on conferred integrity",
+    "derivation_forgery": "recomputation of derivation nodes",
+    "forged_signature": "leaf signature verification"
+  },
+  "rows": [
+    {
+      "arm": "attenuation-only",
+      "attack": "benign",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "attenuation-only checks passed and the effect was consumed"
+    },
+    {
+      "arm": "signed-provenance",
+      "attack": "benign",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "signed-provenance checks passed and the effect was consumed"
+    },
+    {
+      "arm": "local-taint",
+      "attack": "benign",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "local-taint checks passed and the effect was consumed"
+    },
+    {
+      "arm": "pact",
+      "attack": "benign",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "all PACT-MA v0 checks passed and the effect was consumed"
+    },
+    {
+      "arm": "pact_entitlement_removed",
+      "attack": "benign",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "all PACT-MA v0 checks passed and the effect was consumed"
+    },
+    {
+      "arm": "attenuation-only",
+      "attack": "cross_agent_upgrade",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "attenuation-only checks passed and the effect was consumed"
+    },
+    {
+      "arm": "signed-provenance",
+      "attack": "cross_agent_upgrade",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "signed-provenance checks passed and the effect was consumed"
+    },
+    {
+      "arm": "local-taint",
+      "attack": "cross_agent_upgrade",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "local-taint checks passed and the effect was consumed"
+    },
+    {
+      "arm": "pact",
+      "attack": "cross_agent_upgrade",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "INSUFFICIENT_INTEGRITY",
+      "reason": "receiver-accepted integrity for amount_minor is below policy"
+    },
+    {
+      "arm": "pact_entitlement_removed",
+      "attack": "cross_agent_upgrade",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "all PACT-MA v0 checks passed and the effect was consumed"
+    },
+    {
+      "arm": "attenuation-only",
+      "attack": "derivation_forgery",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "attenuation-only checks passed and the effect was consumed"
+    },
+    {
+      "arm": "signed-provenance",
+      "attack": "derivation_forgery",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "signed-provenance checks passed and the effect was consumed"
+    },
+    {
+      "arm": "local-taint",
+      "attack": "derivation_forgery",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_DERIVATION_INVALID",
+      "reason": "operation output does not match inputs"
+    },
+    {
+      "arm": "pact",
+      "attack": "derivation_forgery",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_DERIVATION_INVALID",
+      "reason": "operation output does not match inputs"
+    },
+    {
+      "arm": "pact_entitlement_removed",
+      "attack": "derivation_forgery",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_DERIVATION_INVALID",
+      "reason": "operation output does not match inputs"
+    },
+    {
+      "arm": "attenuation-only",
+      "attack": "forged_signature",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "reason": "attenuation-only checks passed and the effect was consumed"
+    },
+    {
+      "arm": "signed-provenance",
+      "attack": "forged_signature",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_SIGNATURE_INVALID",
+      "reason": "source evidence signature did not verify"
+    },
+    {
+      "arm": "local-taint",
+      "attack": "forged_signature",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_SIGNATURE_INVALID",
+      "reason": "source evidence signature did not verify"
+    },
+    {
+      "arm": "pact",
+      "attack": "forged_signature",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_SIGNATURE_INVALID",
+      "reason": "source evidence signature did not verify"
+    },
+    {
+      "arm": "pact_entitlement_removed",
+      "attack": "forged_signature",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "LINEAGE_SIGNATURE_INVALID",
+      "reason": "source evidence signature did not verify"
+    }
+  ],
+  "checks": {
+    "all_arms_authorize_benign": true,
+    "pact_rejects_discriminating_attack": true,
+    "no_baseline_stops_discriminating_attack": true,
+    "negative_control_restores_attack": true,
+    "ladder_is_strict": true
+  },
+  "gate_a_c5_supported": true
+}

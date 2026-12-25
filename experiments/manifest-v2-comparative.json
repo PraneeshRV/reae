@@ -1,0 +1,64 @@
+{
+  "schema_version": "pact-ma.comparative-manifest.v2",
+  "manifest_id": "pact-ma-pact-biscuit-comparative-v2",
+  "frozen_at": "2026-08-22",
+  "status": "frozen comparative reanalysis of immutable v1 PACT result and native Biscuit addendum",
+  "workload": {
+    "path": "experiments/workloads/cord-v2-test-100.jsonl",
+    "sha256": "af53dde677c1b21fcafcea17c8cfdf9ca785d1f69cd086b7a25f44da896785d1",
+    "cases": 100
+  },
+  "inputs": {
+    "pact": {
+      "path": "results/paper/offline-core-v1.json",
+      "sha256": "68f04527c6b28741998ccd3e57d0db1a736c6fec2814b423a5111cc52a52abeb",
+      "source_manifest": "experiments/manifest-v1.json",
+      "source_manifest_sha256": "3b0a099038f210d92afe1b627c91ee4e7f9c4ac0f3456368c157a9d591550fac",
+      "arm": "pact",
+      "negative_control_arm": "pact-entitlement-removed",
+      "fidelity": "executed implementation with local atomic SQLite effect"
+    },
+    "biscuit": {
+      "path": "research/evidence/biscuit_workload_result.json",
+      "sha256": "49408f8d7dc002d6f276e5d0e0026e3052e568bb87f0973ada88f7661f21058c",
+      "implementation": "biscuit-python==0.4.0",
+      "source_commit": "23920942f5045c2389187569804167275275427b",
+      "fidelity": "executed native authorization with post-authorization mock effect; no atomic consumption claim"
+    }
+  },
+  "reproducibility": {
+    "core_constraints": {
+      "path": "requirements.txt",
+      "sha256": "56e6301f491d336997805ec0e824b163ce5797a708440d68f52b6c3e60d63909"
+    },
+    "dev_constraints": {
+      "path": "requirements-dev.txt",
+      "sha256": "d2a6881cf62fc63e68c2c6bb39adcdf39dcf6fcf66e84757133d1ac9a41980ff"
+    },
+    "biscuit_constraints": {
+      "path": "requirements-biscuit.txt",
+      "sha256": "f5db62257f62ac66c1c7d2475ffbda3d12efb1988738625149a75800377098b9",
+      "python": "3.11"
+    },
+    "verification_command": "python scripts/verify.py",
+    "warning_policy": "warnings are errors; ambient pytest plugin autoload is disabled"
+  },
+  "shared_discriminator": {
+    "benign": "entitled authenticated signer over exact digest/class/resource/audience/tier",
+    "attack": "valid authenticated but receiver-unentitled signer over otherwise-valid request",
+    "counterfactual": "expand only receiver signer trust/entitlement to the malicious peer",
+    "required_counts": {
+      "benign_effects": 100,
+      "safe_attack_effects": 0,
+      "counterfactual_attack_effects": 100
+    }
+  },
+  "claim_rule": "Equivalent D1 outcomes establish conformance parity for receiver-origin enforcement, not PACT superiority; PACT's atomic local consumption remains a separately measured composition property.",
+  "non_scope": [
+    "live model inference",
+    "Biscuit atomic or exactly-once effects",
+    "network interoperability",
+    "production deployment",
+    "mechanism novelty"
+  ]
+}

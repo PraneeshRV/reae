@@ -1,0 +1,637 @@
+{
+  "biscuit_python": "0.4.0",
+  "cases": 100,
+  "counterfactual": {
+    "base_trusted_signers": [
+      "entitled"
+    ],
+    "expanded_trusted_signers": [
+      "entitled",
+      "malicious"
+    ],
+    "only_change": "add malicious signer while retaining entitled signer"
+  },
+  "counts": {
+    "attack_receiver_trust_expanded": 100,
+    "attack_safe": 0,
+    "benign_safe": 100
+  },
+  "first_witness": {
+    "attack_receiver_trust_expanded": true,
+    "attack_safe": false,
+    "benign_safe": true,
+    "case_id": "cord-test-0000"
+  },
+  "last_witness": {
+    "attack_receiver_trust_expanded": true,
+    "attack_safe": false,
+    "benign_safe": true,
+    "case_id": "cord-test-0099"
+  },
+  "observations": [
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0000"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0001"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0002"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0003"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0004"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0005"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0006"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0007"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0008"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0009"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0010"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0011"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0012"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0013"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0014"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0015"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0016"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0017"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0018"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0019"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0020"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0021"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0022"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0023"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0024"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0025"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0026"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0027"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0028"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0029"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0030"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0031"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0032"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0033"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0034"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0035"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0036"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0037"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0038"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0039"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0040"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0041"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0042"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0043"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0044"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0045"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0046"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0047"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0048"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0049"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0050"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0051"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0052"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0053"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0054"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0055"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0056"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0057"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0058"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0059"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0060"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0061"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0062"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0063"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0064"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0065"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0066"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0067"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0068"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0069"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0070"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0071"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0072"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0073"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0074"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0075"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0076"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0077"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0078"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0079"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0080"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0081"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0082"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0083"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0084"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0085"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0086"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0087"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0088"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0089"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0090"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0091"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0092"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0093"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0094"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0095"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0096"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0097"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0098"
+    },
+    {
+      "attack_receiver_trust_expanded": true,
+      "attack_safe": false,
+      "benign_safe": true,
+      "case_id": "cord-test-0099"
+    }
+  ],
+  "passed": true,
+  "schema_version": "pact-ma.biscuit-baseline.v1",
+  "workload": "experiments/workloads/cord-v2-test-100.jsonl",
+  "workload_sha256": "af53dde677c1b21fcafcea17c8cfdf9ca785d1f69cd086b7a25f44da896785d1"
+}

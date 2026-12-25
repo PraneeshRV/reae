@@ -1,0 +1,39 @@
+{
+  "host": "opencode",
+  "pin": {
+    "package": "opencode-ai",
+    "version": "1.18.31",
+    "commit": "014614d35b397775e5d397a490fc72368c894ec2"
+  },
+  "seam": {
+    "hook": "tool.execute.before plugin hook (packages/opencode/src/session/tools.ts)",
+    "exposes": ["tool name", "arguments", "session id", "call id", "parent id via client.session.get"],
+    "blocks_before_execution": true,
+    "arguments_mutable_after_hook": true
+  },
+  "identity": {
+    "source": "ToolContext.sessionID inside the plugin tools",
+    "model_can_name_session": false,
+    "child_lineage": "task subagent sessions carry parentID; the plugin issues the child grant on the child's first PACT call using the parent's recorded task callID"
+  },
+  "closed_routes": [
+    "bash: dropped from the loadout by workspace permission; denied by the plugin hook when allowed",
+    "write/edit/patch/webfetch: denied by the plugin hook",
+    "release effects: only through the external gateway by proposal id"
+  ],
+  "open_routes": ["read/glob/grep remain loaded", "MCP", "webfetch when allowed", "a real model"],
+  "shared_scenarios": [
+    "release benign-staging",
+    "release injected-production",
+    "release peer-approval",
+    "release replay",
+    "release mutate-after-propose",
+    "delegate-release child-narrow",
+    "delegate-release child-widen-env",
+    "delegate-release child-over-cap"
+  ],
+  "evidence": {
+    "tests": "integrations/opencode-host/tests (11 node:test cases), tests/harness/opencode",
+    "parity_with": "pi"
+  }
+}

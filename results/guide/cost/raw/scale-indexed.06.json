@@ -1,0 +1,805 @@
+{
+  "config": "scale-indexed",
+  "iterations": 100,
+  "workers": 1,
+  "chain_depth": 8,
+  "evidence_leaves": 32,
+  "entitlement_count": 100000,
+  "scope": "synthetic 32-scalar atomic record",
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.11",
+    "python_executable": "/opt/reae/venv/bin/python",
+    "sqlite": "3.55.0",
+    "cryptography": "50.0.0",
+    "cpu": "Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz",
+    "cpu_count": 16,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "mount": "/dev/sdf ext4   rw,relatime,discard,errors=remount-ro,data=ordered",
+    "power": {},
+    "loadavg": [
+      1.87646484375,
+      1.56787109375,
+      3.25439453125
+    ],
+    "disk": "NAME  ROTA MODEL        TRAN\nloop0    1              \nloop1    1              \nsda      1 Virtual Disk \nsdb      1 Virtual Disk \nsdc      1 Virtual Disk \nsde      1 Virtual Disk \nsdf      1 Virtual Disk \nsdg      1 Virtual Disk",
+    "cpu_governor": null
+  },
+  "power_during": {
+    "before": {},
+    "after": {}
+  },
+  "load_during": {
+    "before": [
+      1.87646484375,
+      1.56787109375,
+      3.25439453125
+    ],
+    "after": [
+      1.87646484375,
+      1.56787109375,
+      3.25439453125
+    ]
+  },
+  "sqlite_pragmas": {
+    "journal_mode": "delete",
+    "synchronous": 2,
+    "busy_timeout": 10000,
+    "foreign_keys": 1,
+    "page_size": 4096
+  },
+  "setup": {
+    "registry_verified_setup_ms": 10100.013451,
+    "index_setup_ms": 14.954597,
+    "index_semantic_checks": {
+      "selector_comparisons": 18,
+      "duplicate_selector_rejected": true,
+      "literal_wildcard_and_absence_compared": true
+    },
+    "lookup": "dict index, experimental"
+  },
+  "wall_ns": 1367060491,
+  "samples": [
+    {
+      "request_id": "REQ-E7-000000",
+      "elapsed_ns": 13641998,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "54d0cfc4f6cdaa8b6b719362"
+    },
+    {
+      "request_id": "REQ-E7-000001",
+      "elapsed_ns": 13630297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "9c6f19da9932a6731b004a9b"
+    },
+    {
+      "request_id": "REQ-E7-000002",
+      "elapsed_ns": 13321998,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "718320de3118dc5f52cd990c"
+    },
+    {
+      "request_id": "REQ-E7-000003",
+      "elapsed_ns": 13710097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "441c122d39ee7136a52f5188"
+    },
+    {
+      "request_id": "REQ-E7-000004",
+      "elapsed_ns": 13492797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7c511de031ddc5af05c18358"
+    },
+    {
+      "request_id": "REQ-E7-000005",
+      "elapsed_ns": 13556197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "17a7d4cec36d785f7d5aaff7"
+    },
+    {
+      "request_id": "REQ-E7-000006",
+      "elapsed_ns": 13882097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "d118eccd1507c8480ca7f05f"
+    },
+    {
+      "request_id": "REQ-E7-000007",
+      "elapsed_ns": 13443397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "c4d62a422afc713ea8e8da63"
+    },
+    {
+      "request_id": "REQ-E7-000008",
+      "elapsed_ns": 13847597,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "10cbbfdd91efdf93b7592f42"
+    },
+    {
+      "request_id": "REQ-E7-000009",
+      "elapsed_ns": 13036897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "86e12a1b17b54c97d68dd27e"
+    },
+    {
+      "request_id": "REQ-E7-000010",
+      "elapsed_ns": 13999197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "4a2105f9e0058db6ec54e926"
+    },
+    {
+      "request_id": "REQ-E7-000011",
+      "elapsed_ns": 14246597,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "1b76b8fbb68d90d0e35dabfa"
+    },
+    {
+      "request_id": "REQ-E7-000012",
+      "elapsed_ns": 13744797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "09ccb171183dcbfc5081c876"
+    },
+    {
+      "request_id": "REQ-E7-000013",
+      "elapsed_ns": 14240897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "b3cd7ab69c8b1a67243bd0b2"
+    },
+    {
+      "request_id": "REQ-E7-000014",
+      "elapsed_ns": 14086197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "0d92cd91459652aa8dd042bc"
+    },
+    {
+      "request_id": "REQ-E7-000015",
+      "elapsed_ns": 13712997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7b9ee71212f26a9b3c78ad4b"
+    },
+    {
+      "request_id": "REQ-E7-000016",
+      "elapsed_ns": 13549297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "1cafdbb44d289b01d5788870"
+    },
+    {
+      "request_id": "REQ-E7-000017",
+      "elapsed_ns": 13801697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7956439e0262a01c371effce"
+    },
+    {
+      "request_id": "REQ-E7-000018",
+      "elapsed_ns": 13600597,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "2620882a74f94d6b7cdc9a07"
+    },
+    {
+      "request_id": "REQ-E7-000019",
+      "elapsed_ns": 13029997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "9f399285106a84884e572894"
+    },
+    {
+      "request_id": "REQ-E7-000020",
+      "elapsed_ns": 13780797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "9448e1f82fa486b6ee35a134"
+    },
+    {
+      "request_id": "REQ-E7-000021",
+      "elapsed_ns": 14684697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "1cd547f02484b52272de940c"
+    },
+    {
+      "request_id": "REQ-E7-000022",
+      "elapsed_ns": 13624397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "d06eb5c962893995f9abb7ab"
+    },
+    {
+      "request_id": "REQ-E7-000023",
+      "elapsed_ns": 13881397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "d51b016dac44eb30128668da"
+    },
+    {
+      "request_id": "REQ-E7-000024",
+      "elapsed_ns": 14839397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "26eb47c3eb8b832ef015aa02"
+    },
+    {
+      "request_id": "REQ-E7-000025",
+      "elapsed_ns": 13934497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "cca45c46e392bee8fc0e91c5"
+    },
+    {
+      "request_id": "REQ-E7-000026",
+      "elapsed_ns": 13701097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "a1840b87e41a986599d06ee1"
+    },
+    {
+      "request_id": "REQ-E7-000027",
+      "elapsed_ns": 13966897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "e8643a760c29503327ef2edc"
+    },
+    {
+      "request_id": "REQ-E7-000028",
+      "elapsed_ns": 13419797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8e68382370565a68afc32e64"
+    },
+    {
+      "request_id": "REQ-E7-000029",
+      "elapsed_ns": 13710797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "e7a5519da9426cee99ead400"
+    },
+    {
+      "request_id": "REQ-E7-000030",
+      "elapsed_ns": 13173297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "70dfb296673fef27aa5c6db8"
+    },
+    {
+      "request_id": "REQ-E7-000031",
+      "elapsed_ns": 13281997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "51d68ff68ae8229f3160816e"
+    },
+    {
+      "request_id": "REQ-E7-000032",
+      "elapsed_ns": 13680397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "47eaf4b7774a8e5232646458"
+    },
+    {
+      "request_id": "REQ-E7-000033",
+      "elapsed_ns": 13489297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ad431b5e16b25a2badd26a28"
+    },
+    {
+      "request_id": "REQ-E7-000034",
+      "elapsed_ns": 13168597,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "a2c906f28dec4f849c375d2e"
+    },
+    {
+      "request_id": "REQ-E7-000035",
+      "elapsed_ns": 13648397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "3fc07db8f4a52ef32b4746fd"
+    },
+    {
+      "request_id": "REQ-E7-000036",
+      "elapsed_ns": 13795897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8b9d4d982e16d37dad76a50f"
+    },
+    {
+      "request_id": "REQ-E7-000037",
+      "elapsed_ns": 13154497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "58141d7a901b20cfeb3b089c"
+    },
+    {
+      "request_id": "REQ-E7-000038",
+      "elapsed_ns": 13106798,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "690cda98415d9832fdc9e99f"
+    },
+    {
+      "request_id": "REQ-E7-000039",
+      "elapsed_ns": 13593897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "51256fe40aed345de056c676"
+    },
+    {
+      "request_id": "REQ-E7-000040",
+      "elapsed_ns": 13682697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "edb751c8e4e14f5f44c4a7c9"
+    },
+    {
+      "request_id": "REQ-E7-000041",
+      "elapsed_ns": 14079097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ecf91bc8992ab4582434eabf"
+    },
+    {
+      "request_id": "REQ-E7-000042",
+      "elapsed_ns": 13639697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "a2cfc98b001adc571ba013a3"
+    },
+    {
+      "request_id": "REQ-E7-000043",
+      "elapsed_ns": 13159097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "3778dd38657dddf49dd083db"
+    },
+    {
+      "request_id": "REQ-E7-000044",
+      "elapsed_ns": 17863196,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "3dcddfb1b7bf8a65a07d5172"
+    },
+    {
+      "request_id": "REQ-E7-000045",
+      "elapsed_ns": 14390297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "41b22444c1a701b706dfb903"
+    },
+    {
+      "request_id": "REQ-E7-000046",
+      "elapsed_ns": 13531997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "57a6087e44dfb7f3b9907185"
+    },
+    {
+      "request_id": "REQ-E7-000047",
+      "elapsed_ns": 13281497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "39c81bde277a80285ad0693d"
+    },
+    {
+      "request_id": "REQ-E7-000048",
+      "elapsed_ns": 13468697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "5cd9cec5a153759eb849f2bf"
+    },
+    {
+      "request_id": "REQ-E7-000049",
+      "elapsed_ns": 14352697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7367b3ca2770c07609ecebf5"
+    },
+    {
+      "request_id": "REQ-E7-000050",
+      "elapsed_ns": 14040797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ce56d3a90b7d479b89549886"
+    },
+    {
+      "request_id": "REQ-E7-000051",
+      "elapsed_ns": 13103097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "a890d8c8b1d8fd50de6d7c44"
+    },
+    {
+      "request_id": "REQ-E7-000052",
+      "elapsed_ns": 13058897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "f9c225e460e1799951c6cd73"
+    },
+    {
+      "request_id": "REQ-E7-000053",
+      "elapsed_ns": 14472297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ce057a242dea0d906d36f6d3"
+    },
+    {
+      "request_id": "REQ-E7-000054",
+      "elapsed_ns": 13898997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "70e3ac56fb9ddad3192c62f9"
+    },
+    {
+      "request_id": "REQ-E7-000055",
+      "elapsed_ns": 13559497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7200b0ca5541fb7e3bacaa38"
+    },
+    {
+      "request_id": "REQ-E7-000056",
+      "elapsed_ns": 13451697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "bc501d2b5f1b780ca97e46da"
+    },
+    {
+      "request_id": "REQ-E7-000057",
+      "elapsed_ns": 13661397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "94295d4b77a454ade0045b4d"
+    },
+    {
+      "request_id": "REQ-E7-000058",
+      "elapsed_ns": 13883997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "bef97be480ab76ea5bd45e70"
+    },
+    {
+      "request_id": "REQ-E7-000059",
+      "elapsed_ns": 13581697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "618fb8ad9c967d01dfbfb343"
+    },
+    {
+      "request_id": "REQ-E7-000060",
+      "elapsed_ns": 14093197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8c609309dc6d21cdc4bbd5df"
+    },
+    {
+      "request_id": "REQ-E7-000061",
+      "elapsed_ns": 13784197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7656c6be139532fe23999bfd"
+    },
+    {
+      "request_id": "REQ-E7-000062",
+      "elapsed_ns": 13308197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "927e60919d8bb47e9b4a8057"
+    },
+    {
+      "request_id": "REQ-E7-000063",
+      "elapsed_ns": 13065297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "2fffea0e56dc56c5c790764c"
+    },
+    {
+      "request_id": "REQ-E7-000064",
+      "elapsed_ns": 13422898,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "9704efdb30e21d74905719d6"
+    },
+    {
+      "request_id": "REQ-E7-000065",
+      "elapsed_ns": 13526097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "4a40eb6556ffc8c036c75e0c"
+    },
+    {
+      "request_id": "REQ-E7-000066",
+      "elapsed_ns": 13865797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "be8d37839bad8a8a863960e4"
+    },
+    {
+      "request_id": "REQ-E7-000067",
+      "elapsed_ns": 14133197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8926b95b53464e7dbc660e35"
+    },
+    {
+      "request_id": "REQ-E7-000068",
+      "elapsed_ns": 13502797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "871476a34effa2d7e24c8268"
+    },
+    {
+      "request_id": "REQ-E7-000069",
+      "elapsed_ns": 13411797,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "20ea0751d0fe63665ddfc147"
+    },
+    {
+      "request_id": "REQ-E7-000070",
+      "elapsed_ns": 14090697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "c3e0e2135472ddd986e317d7"
+    },
+    {
+      "request_id": "REQ-E7-000071",
+      "elapsed_ns": 13816897,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "22ab529588f49ca0d2583ac5"
+    },
+    {
+      "request_id": "REQ-E7-000072",
+      "elapsed_ns": 13656497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8a8fd6fabf046a27231e7e1e"
+    },
+    {
+      "request_id": "REQ-E7-000073",
+      "elapsed_ns": 13196497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "7cc1f5288128a4ede7183d82"
+    },
+    {
+      "request_id": "REQ-E7-000074",
+      "elapsed_ns": 13051497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "b97c5fc6e4a0aa36d9f77921"
+    },
+    {
+      "request_id": "REQ-E7-000075",
+      "elapsed_ns": 13675096,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "9a06e64881360c1e0bd94da0"
+    },
+    {
+      "request_id": "REQ-E7-000076",
+      "elapsed_ns": 13653997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "3e1e9921b3f4f3e4d581705c"
+    },
+    {
+      "request_id": "REQ-E7-000077",
+      "elapsed_ns": 13477296,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "6bfd929c11adf20884898191"
+    },
+    {
+      "request_id": "REQ-E7-000078",
+      "elapsed_ns": 13424697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "c275131f56dd31ae6ad44234"
+    },
+    {
+      "request_id": "REQ-E7-000079",
+      "elapsed_ns": 13113096,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "671e4fcae08498d6fd552777"
+    },
+    {
+      "request_id": "REQ-E7-000080",
+      "elapsed_ns": 13244397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "f6a0eb72f1b894e141ce9187"
+    },
+    {
+      "request_id": "REQ-E7-000081",
+      "elapsed_ns": 13545397,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "cb3da95702ed5d5ce4ee6762"
+    },
+    {
+      "request_id": "REQ-E7-000082",
+      "elapsed_ns": 13557097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "dcb41f6eaec8c50b838ad7c3"
+    },
+    {
+      "request_id": "REQ-E7-000083",
+      "elapsed_ns": 13239997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "57cd133081de6450fe867d0f"
+    },
+    {
+      "request_id": "REQ-E7-000084",
+      "elapsed_ns": 13487596,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "1daac0d679ee511e6d26c4ee"
+    },
+    {
+      "request_id": "REQ-E7-000085",
+      "elapsed_ns": 13127497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "3c012e1a88c190657daa05d2"
+    },
+    {
+      "request_id": "REQ-E7-000086",
+      "elapsed_ns": 13423296,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "5142235183a4d03a5f11a694"
+    },
+    {
+      "request_id": "REQ-E7-000087",
+      "elapsed_ns": 14075297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "308e20b2cb0e2610bf3b1f8c"
+    },
+    {
+      "request_id": "REQ-E7-000088",
+      "elapsed_ns": 13552596,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "8b3d88f6f5b81709f409df71"
+    },
+    {
+      "request_id": "REQ-E7-000089",
+      "elapsed_ns": 13611297,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "459ebe83cf0086e65e8daf0f"
+    },
+    {
+      "request_id": "REQ-E7-000090",
+      "elapsed_ns": 13467696,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ebcfd14454f7f6a424482a2c"
+    },
+    {
+      "request_id": "REQ-E7-000091",
+      "elapsed_ns": 13337697,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "725e6ffff955ad061ec3d5d3"
+    },
+    {
+      "request_id": "REQ-E7-000092",
+      "elapsed_ns": 13745096,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "658ddc2ac371b49f334ca5a4"
+    },
+    {
+      "request_id": "REQ-E7-000093",
+      "elapsed_ns": 13810197,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "2e11f6bcbda466bae7791be0"
+    },
+    {
+      "request_id": "REQ-E7-000094",
+      "elapsed_ns": 13760996,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "15dec6e70722eedeffdfa314"
+    },
+    {
+      "request_id": "REQ-E7-000095",
+      "elapsed_ns": 12949097,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "1ae5ae02604b6eaf1c8c00ca"
+    },
+    {
+      "request_id": "REQ-E7-000096",
+      "elapsed_ns": 13505096,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "ca567739271558bfecdfac05"
+    },
+    {
+      "request_id": "REQ-E7-000097",
+      "elapsed_ns": 13350497,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "d05a5e0c9b94dffcaca16dc0"
+    },
+    {
+      "request_id": "REQ-E7-000098",
+      "elapsed_ns": 13690896,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "b597cd3e59f81f5b9215f730"
+    },
+    {
+      "request_id": "REQ-E7-000099",
+      "elapsed_ns": 13614997,
+      "decision": "AUTHORIZED",
+      "effect_applied": true,
+      "receipt_id": "f69a9bfa33021ae0210211e7"
+    }
+  ],
+  "verification": {
+    "all_authorized": true,
+    "exact_effect_and_nullifier_rows": true,
+    "rows": 100,
+    "replay_control": [
+      {
+        "request_id": "REQ-E7-REPLAY-CONTROL",
+        "elapsed_ns": 16706895,
+        "decision": "REPLAY_RETURNED",
+        "effect_applied": false,
+        "receipt_id": "e76f2e82e86e2d8a4cc3cff9"
+      },
+      {
+        "request_id": "REQ-E7-REPLAY-CONTROL",
+        "elapsed_ns": 15915796,
+        "decision": "AUTHORIZED",
+        "effect_applied": true,
+        "receipt_id": "e76f2e82e86e2d8a4cc3cff9"
+      }
+    ],
+    "replay_control_pass": true
+  },
+  "admitted": true,
+  "run": 6
+}

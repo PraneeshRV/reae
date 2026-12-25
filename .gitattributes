@@ -1,0 +1,3 @@
+# Preserve exact upstream policy and raw failure-log bytes, including trailing spaces.
+research/archive-study-2026-10-19/headline-review/source-policy/** -whitespace
+research/evidence/typed-value-binding-2026-10-19/typed-binding-before.log -whitespace

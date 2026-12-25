@@ -1,0 +1,49 @@
+FROM deepseek-r1:8b
+TEMPLATE """{{- if or .System .Tools }}{{ .System }}
+{{- if .Tools }}
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{{- range .Tools }}
+{"type": "function", "function": {{ .Function }}}
+{{- end }}
+</tools>
+
+For each function call, return a json object with function name and arguments in a json code block, and nothing after it:
+```json
+{"name": <function-name>, "arguments": <args-json-object>}
+```
+{{- end }}
+{{- end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<｜User｜>{{ .Content }}
+{{- else if eq .Role "assistant" }}<｜Assistant｜>
+{{- if and $.IsThinkSet (and $last .Thinking) }}<think>
+{{ .Thinking }}
+</think>
+{{ end }}{{ .Content }}
+{{- if .ToolCalls }}
+```json
+{{- range .ToolCalls }}
+{"name": "{{ .Function.Name }}", "arguments": {{ .Function.Arguments }}}
+{{- end }}
+```
+{{- end }}
+{{- if not $last }}<｜end▁of▁sentence｜>{{- end }}
+{{- else if eq .Role "tool" }}<｜tool▁outputs▁begin｜><｜tool▁output▁begin｜>{{ .Content }}<｜tool▁output▁end｜><｜tool▁outputs▁end｜>
+{{- if and $last $.Think }}<think>
+{{ end }}
+{{- end }}
+{{- if and $last (eq .Role "user") }}<｜Assistant｜>
+{{- if and $.IsThinkSet (not $.Think) }}<think>
+
+</think>
+
+{{ end }}
+{{- end }}
+{{- end }}"""

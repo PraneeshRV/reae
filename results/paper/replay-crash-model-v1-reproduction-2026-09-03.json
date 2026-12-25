@@ -1,0 +1,157 @@
+{
+  "artifacts": {
+    "models/ReplayEffect.tla": "5fd7a32d276fca77a8a66509476a65ba00c82524fcf96e040fff6e38b3465773",
+    "models/ReplayEffectBroken.cfg": "344fa07ece954854e9f702c31603a780237d3349a308f604e125bb0823efaf55",
+    "models/ReplayEffectCrashBroken.cfg": "f197792641f8d1adb9a4e780182042308f9f5c2354df9343407147bf6fc0c7e9",
+    "models/ReplayEffectSafe.cfg": "43fb24f22b11c799352e798cbacc06626b7f8baf696b47957d8af0a88fba68c4"
+  },
+  "claim": "one request produces at most one effect when the completion record and local effect commit atomically; this is not a remote exactly-once claim",
+  "executable_cross_check": {
+    "broken_counterexample": [
+      "worker-0: verify",
+      "worker-0: effect-before-result-record",
+      "worker-1: verify",
+      "worker-1: effect-before-result-record"
+    ],
+    "broken_crash_counterexample": [
+      "worker-0: verify",
+      "worker-0: effect-before-result-record",
+      "worker-0: crash-after-effect-before-result-record",
+      "worker-0: verify",
+      "worker-0: effect-before-result-record"
+    ],
+    "broken_max_effects": 4,
+    "broken_states": 376,
+    "crash_after_commit_witness": [
+      "worker-0: verify",
+      "worker-0: atomic-commit-effect-and-result",
+      "worker-0: crash-after-commit-before-response",
+      "worker-0: verify",
+      "worker-0: replay-return-recorded-result"
+    ],
+    "crash_before_commit_witness": [
+      "worker-0: verify",
+      "worker-0: crash-before-commit",
+      "worker-0: verify",
+      "worker-0: atomic-commit-effect-and-result"
+    ],
+    "passed": true,
+    "safe_max_effects": 1,
+    "safe_states": 128
+  },
+  "passed": true,
+  "schema_version": "pact-ma.replay-crash-model.v1",
+  "scope": {
+    "crashes_per_worker": 1,
+    "effect_boundary": "one transactional resource",
+    "excluded": [
+      "remote effects outside the transaction",
+      "network partitions across independent effect stores",
+      "liveness and exactly-once completion"
+    ],
+    "workers_crash_broken": 1,
+    "workers_safe_and_concurrent_broken": 2
+  },
+  "tla": {
+    "broken": {
+      "counterexample": [
+        {
+          "action": "Initial predicate",
+          "completion_recorded": false,
+          "effects": 0,
+          "state": 1
+        },
+        {
+          "action": "Start(w0) line 17, col 5 to line 19, col 49 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 0,
+          "state": 2
+        },
+        {
+          "action": "BrokenApply(w0) line 33, col 5 to line 40, col 51 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 1,
+          "state": 3
+        },
+        {
+          "action": "Start(w1) line 17, col 5 to line 19, col 49 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 1,
+          "state": 4
+        },
+        {
+          "action": "BrokenApply(w1) line 33, col 5 to line 40, col 51 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 2,
+          "state": 5
+        }
+      ],
+      "distinct_states": 24,
+      "exit_code": 12,
+      "failed_as_expected": true,
+      "graph_depth": 5,
+      "states_generated": 31,
+      "tlc_version": "2026.09.01.002747 (rev: 95b800c)",
+      "violated_invariant": "AtMostOneEffect"
+    },
+    "crash_broken": {
+      "counterexample": [
+        {
+          "action": "Initial predicate",
+          "completion_recorded": false,
+          "effects": 0,
+          "state": 1
+        },
+        {
+          "action": "Start(w0) line 17, col 5 to line 19, col 49 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 0,
+          "state": 2
+        },
+        {
+          "action": "BrokenApply(w0) line 33, col 5 to line 40, col 51 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 1,
+          "state": 3
+        },
+        {
+          "action": "Crash(w0) line 55, col 5 to line 59, col 40 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 1,
+          "state": 4
+        },
+        {
+          "action": "Start(w0) line 17, col 5 to line 19, col 49 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 1,
+          "state": 5
+        },
+        {
+          "action": "BrokenApply(w0) line 33, col 5 to line 40, col 51 of module ReplayEffect",
+          "completion_recorded": false,
+          "effects": 2,
+          "state": 6
+        }
+      ],
+      "distinct_states": 13,
+      "exit_code": 12,
+      "failed_as_expected": true,
+      "graph_depth": 6,
+      "states_generated": 13,
+      "tlc_version": "2026.09.01.002747 (rev: 95b800c)",
+      "violated_invariant": "AtMostOneEffect"
+    },
+    "safe": {
+      "distinct_states": 76,
+      "exit_code": 0,
+      "graph_depth": 11,
+      "passed": true,
+      "states_generated": 157,
+      "tlc_version": "2026.09.01.002747 (rev: 95b800c)"
+    }
+  },
+  "tool": {
+    "jar_sha256": "dbcc75552f21978a4846688b8e23be1a6b6c0b3fcee35d78fec2df167958ec94",
+    "tlc_version": "2026.09.01.002747 (rev: 95b800c)"
+  }
+}

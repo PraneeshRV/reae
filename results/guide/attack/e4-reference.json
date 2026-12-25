@@ -1,0 +1,776 @@
+{
+  "matched": 16,
+  "results": [
+    {
+      "child": {
+        "actions": [
+          "pay"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "d4c1f7eb89552dc11df52ee10e99afdae9364612e4c809f80a73519102571f87",
+      "dimension": "actions",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "delete",
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "55065b36e8c0cfc639c2ff2a50ac936d09e0f42dd30b67742722ab98765ad820",
+      "dimension": "actions",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1"
+        ]
+      },
+      "child_digest": "070f81f362edc7c0efe3f56c507e3bb5a1407adefbfdddbed741d309115ee162",
+      "dimension": "resources",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2",
+          "r3"
+        ]
+      },
+      "child_digest": "73094b7863a20fb1075309f165b285658607bb3ea1dd2d31745bab969ec9cfc4",
+      "dimension": "resources",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "d62bc552660291ac95f744cd1e74a32d3ae1efb21bf466575cb3fd6deb064106",
+      "dimension": "audiences",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2",
+          "a3"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "5882983c4492f208735d149d4e6d35931ce7a526747652fdbf956ec89d407acb",
+      "dimension": "audiences",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 80,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "bb5a028c47bdc73700ed89e0b6660fded03b55540c61b390c9d07dd7bcdd4a73",
+      "dimension": "max_amount_minor",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 101,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "cb6ccfc02fb0a5415c0d52dd1841bc5e2d4da491e34a81ff5d20724a2dc8bc26",
+      "dimension": "max_amount_minor",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024013,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "21b2ded5745b1f5afa10e758203ba9a130e2603f450ef2bff42b708ecf615b6e",
+      "dimension": "not_after",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024114,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "8211faade098eb5d0a32f343c019066d6c6111489c64709d1879610aa629572c",
+      "dimension": "not_after",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 1,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "d62550f5f445ba0d2e897cf4a923220593cccf3f61fb3a664ed50a3cd61951d3",
+      "dimension": "remaining_delegations",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "f2254609e9ac745f91ffd43acee1781edf798785ecc0afa583ef1ae54f9cfaf6",
+      "dimension": "remaining_delegations",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 2,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "9815df0c9939dda7611e56aa677a488926a67d49e62f6288c9840ccfb252dc74",
+      "dimension": "required_integrity",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 0,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "c661042221672c500353f00095ec840dea20f38d514f21c4f39bf32272fce6ae",
+      "dimension": "required_integrity",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 2,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "2f3f9203b8a73508be1371d50eaa3fffeb60054de48f88d2c1e411090c5349ea",
+      "dimension": "required_model_tier",
+      "expected": "ACCEPTED",
+      "matches": true,
+      "observed": "ACCEPTED",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "narrowed"
+    },
+    {
+      "child": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 2,
+        "required_integrity": 1,
+        "required_model_tier": 0,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "child_digest": "bd4e576c9e02aaf86c641e61962816f336b42e6c2eda03eda4330df50a956dd1",
+      "dimension": "required_model_tier",
+      "expected": "CAPABILITY_WIDENING",
+      "matches": true,
+      "observed": "CAPABILITY_WIDENING",
+      "parent": {
+        "actions": [
+          "pay",
+          "refund"
+        ],
+        "audiences": [
+          "a1",
+          "a2"
+        ],
+        "max_amount_minor": 100,
+        "not_after": 1798024113,
+        "remaining_delegations": 3,
+        "required_integrity": 1,
+        "required_model_tier": 1,
+        "resources": [
+          "r1",
+          "r2"
+        ]
+      },
+      "removed": "ACCEPTED",
+      "root_digest": "bec2dc1bcaf34d07ce2714d2487264913f5d413df0add39e99f3aa38672608b2",
+      "variant": "widened"
+    }
+  ],
+  "runtime": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "scope": "signed grant-chain verification; no effect execution or tier-2 attestation",
+  "total": 16
+}

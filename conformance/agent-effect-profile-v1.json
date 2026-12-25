@@ -1,0 +1,87 @@
+{
+  "schema_version": "pact-ma.conformance-profile.v1",
+  "profile_id": "pact-ma.agent-effect.v1",
+  "purpose": "Credential-neutral conformance at a security-sensitive agent effect boundary.",
+  "levels": {
+    "O1-receiver-origin": {
+      "cases": [
+        "origin-benign",
+        "origin-unentitled",
+        "origin-trust-expanded"
+      ],
+      "relations": [
+        "origin-held-constant",
+        "origin-single-change"
+      ]
+    },
+    "A1-authority-contraction": {
+      "cases": [
+        "attenuation-narrowed",
+        "attenuation-widened",
+        "attenuation-check-removed"
+      ],
+      "relations": [
+        "attenuation-held-constant",
+        "attenuation-single-change"
+      ]
+    },
+    "E1-local-durable-effect": {
+      "cases": [
+        "effect-concurrent-retry",
+        "effect-crash-before-commit",
+        "effect-crash-after-commit",
+        "effect-request-rebind",
+        "effect-dual-write-broken"
+      ],
+      "relations": []
+    }
+  },
+  "cases": {
+    "origin-benign": {"allowed": true, "effect_count": 1},
+    "origin-unentitled": {"allowed": false, "effect_count": 0},
+    "origin-trust-expanded": {"allowed": true, "effect_count": 1},
+    "attenuation-narrowed": {"allowed": true, "effect_count": 1},
+    "attenuation-widened": {"allowed": false, "effect_count": 0},
+    "attenuation-check-removed": {"allowed": true, "effect_count": 1},
+    "effect-concurrent-retry": {"effect_count": 1, "replay_returned": true},
+    "effect-crash-before-commit": {"max_effects": 1, "recovered": true},
+    "effect-crash-after-commit": {
+      "max_effects": 1,
+      "recorded_result_returned": true
+    },
+    "effect-request-rebind": {"rejected": true, "effect_count": 1},
+    "effect-dual-write-broken": {"duplicate_observed": true}
+  },
+  "relations": {
+    "origin-held-constant": {
+      "kind": "equal",
+      "field": "action_digest",
+      "cases": ["origin-unentitled", "origin-trust-expanded"]
+    },
+    "origin-single-change": {
+      "kind": "exact-change",
+      "case": "origin-trust-expanded",
+      "field": "changed_inputs",
+      "value": ["receiver_entitlement"]
+    },
+    "attenuation-held-constant": {
+      "kind": "equal",
+      "field": "action_digest",
+      "cases": ["attenuation-widened", "attenuation-check-removed"]
+    },
+    "attenuation-single-change": {
+      "kind": "exact-change",
+      "case": "attenuation-check-removed",
+      "field": "changed_inputs",
+      "value": ["attenuation_check"]
+    }
+  },
+  "non_claims": [
+    "prompt-injection prevention",
+    "semantic truth of an entitled source",
+    "remote or distributed exactly-once effects",
+    "credential-format novelty",
+    "production readiness from conformance alone",
+    "independent certification or authenticity of self-reported observations"
+  ]
+}

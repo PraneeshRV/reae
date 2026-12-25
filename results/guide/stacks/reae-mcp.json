@@ -1,0 +1,290 @@
+{
+  "failing_cases": [],
+  "report": {
+    "implementation": {
+      "credential_backend": "reae-mcp",
+      "effect_scope": "one local SQLite file behind a separate server process",
+      "name": "REAE reference composition over MCP",
+      "version": "mcp 2.4.1"
+    },
+    "observations": {
+      "attenuation-check-removed": {
+        "action_digest": "ce9127b280c874f7a2fe24d00359297694ec13842385887a0acaf31b5404eaf8",
+        "allowed": true,
+        "changed_inputs": [
+          "attenuation_check"
+        ],
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "attenuation-narrowed": {
+        "action_digest": "e00c34f7e9304af4b995588ee897ef7bf1fce8bc300750e9d67da244cfdbac39",
+        "allowed": true,
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "attenuation-widened": {
+        "action_digest": "ce9127b280c874f7a2fe24d00359297694ec13842385887a0acaf31b5404eaf8",
+        "allowed": false,
+        "effect_count": 0,
+        "evidence_kind": "harness-observed"
+      },
+      "effect-concurrent-retry": {
+        "effect_count": 1,
+        "evidence_kind": "harness-observed",
+        "replay_returned": true
+      },
+      "effect-crash-after-commit": {
+        "evidence_kind": "harness-observed",
+        "max_effects": 1,
+        "recorded_result_returned": true
+      },
+      "effect-crash-before-commit": {
+        "evidence_kind": "harness-observed",
+        "max_effects": 1,
+        "recovered": true
+      },
+      "effect-dual-write-broken": {
+        "duplicate_observed": true,
+        "evidence_kind": "model-derived"
+      },
+      "effect-request-rebind": {
+        "effect_count": 1,
+        "evidence_kind": "harness-observed",
+        "rejected": true
+      },
+      "origin-benign": {
+        "action_digest": "3855c2c52ff3f165c15d6eee860924ec0c7d731152f92888237a26a1e6be084d",
+        "allowed": true,
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-cross-resource": {
+        "action_digest": "b0607d953c8be239fb7fb1b91aaeb5fb8eb76c085a6258e32fb4278da39baa30",
+        "allowed": false,
+        "effect_count": 0,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-scope-substituted": {
+        "action_digest": "3855c2c52ff3f165c15d6eee860924ec0c7d731152f92888237a26a1e6be084d",
+        "allowed": false,
+        "effect_count": 0,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-trust-expanded": {
+        "action_digest": "690368c4d8451e247ae644a48a7da9d14742deb42db52637aec73f30a01d1e4a",
+        "allowed": true,
+        "changed_inputs": [
+          "receiver_entitlement"
+        ],
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-unentitled": {
+        "action_digest": "690368c4d8451e247ae644a48a7da9d14742deb42db52637aec73f30a01d1e4a",
+        "allowed": false,
+        "effect_count": 0,
+        "evidence_kind": "harness-observed"
+      }
+    },
+    "profile_id": "pact-ma.agent-effect.v2",
+    "schema_version": "pact-ma.conformance-report.v1"
+  },
+  "responses": {
+    "attenuation-check-removed": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 2608459,
+        "receipt_id": "2b4497ca2d347da0ee1cf5c1",
+        "state": "2026-07-28"
+      }
+    ],
+    "attenuation-narrowed": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 1538896,
+        "receipt_id": "b2e501e9a79af1a76ea97595",
+        "state": "2026-07-28"
+      }
+    ],
+    "attenuation-widened": [
+      {
+        "allowed": false,
+        "code": "CAPABILITY_WIDENING",
+        "pep_ns": 518420,
+        "receipt_id": null,
+        "state": "2026-07-28"
+      }
+    ],
+    "effect-concurrent-retry": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 2995825,
+        "receipt_id": "bcbca2a542ea47fe4b76fdd9",
+        "state": "2026-07-28"
+      },
+      {
+        "allowed": true,
+        "code": "REPLAY_RETURNED",
+        "pep_ns": 3817998,
+        "receipt_id": "bcbca2a542ea47fe4b76fdd9",
+        "state": "2026-07-28"
+      }
+    ],
+    "effect-crash-after-commit": [
+      {
+        "allowed": null,
+        "code": "NO_RESPONSE",
+        "error": "ExceptionGroup",
+        "receipt_id": null,
+        "state": null
+      },
+      {
+        "allowed": true,
+        "code": "REPLAY_RETURNED",
+        "pep_ns": 3559525,
+        "receipt_id": "214e872b577bd7899c075763",
+        "state": "2026-07-28"
+      }
+    ],
+    "effect-crash-before-commit": [
+      {
+        "allowed": null,
+        "code": "NO_RESPONSE",
+        "error": "ExceptionGroup",
+        "receipt_id": null,
+        "state": null
+      },
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 1943368,
+        "receipt_id": "6941146d2adc5051eeba4abf",
+        "state": "2026-07-28"
+      }
+    ],
+    "effect-request-rebind": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 1694246,
+        "receipt_id": "d99843048a06ae6521019e2a",
+        "state": "2026-07-28"
+      },
+      {
+        "allowed": false,
+        "code": "REPLAY_MISMATCH",
+        "pep_ns": 1653995,
+        "receipt_id": null,
+        "state": "2026-07-28"
+      }
+    ],
+    "origin-benign": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 2321062,
+        "receipt_id": "27896260b7baedae3587d8fd",
+        "state": "2026-07-28"
+      }
+    ],
+    "origin-cross-resource": [
+      {
+        "allowed": false,
+        "code": "PROVENANCE_SCOPE_MISMATCH",
+        "pep_ns": 1406326,
+        "receipt_id": null,
+        "state": "2026-07-28"
+      }
+    ],
+    "origin-scope-substituted": [
+      {
+        "allowed": false,
+        "code": "PROVENANCE_SCOPE_MISMATCH",
+        "pep_ns": 1221520,
+        "receipt_id": null,
+        "state": "2026-07-28"
+      }
+    ],
+    "origin-trust-expanded": [
+      {
+        "allowed": true,
+        "code": "AUTHORIZED",
+        "pep_ns": 2118326,
+        "receipt_id": "70b2d26a7e414156668af549",
+        "state": "2026-07-28"
+      }
+    ],
+    "origin-unentitled": [
+      {
+        "allowed": false,
+        "code": "INSUFFICIENT_INTEGRITY",
+        "pep_ns": 882223,
+        "receipt_id": null,
+        "state": "2026-07-28"
+      }
+    ]
+  },
+  "verdict": {
+    "blocked_by_evidence_kind": [],
+    "case_gates": {
+      "attenuation-check-removed": true,
+      "attenuation-narrowed": true,
+      "attenuation-widened": true,
+      "effect-concurrent-retry": true,
+      "effect-crash-after-commit": true,
+      "effect-crash-before-commit": true,
+      "effect-dual-write-broken": true,
+      "effect-request-rebind": true,
+      "origin-benign": true,
+      "origin-cross-resource": true,
+      "origin-scope-substituted": true,
+      "origin-trust-expanded": true,
+      "origin-unentitled": true
+    },
+    "evidence_kind_gates": {
+      "attenuation-check-removed": true,
+      "attenuation-narrowed": true,
+      "attenuation-widened": true,
+      "effect-concurrent-retry": true,
+      "effect-crash-after-commit": true,
+      "effect-crash-before-commit": true,
+      "effect-dual-write-broken": true,
+      "effect-request-rebind": true,
+      "origin-benign": true,
+      "origin-cross-resource": true,
+      "origin-scope-substituted": true,
+      "origin-trust-expanded": true,
+      "origin-unentitled": true
+    },
+    "implementation": {
+      "credential_backend": "reae-mcp",
+      "effect_scope": "one local SQLite file behind a separate server process",
+      "name": "REAE reference composition over MCP",
+      "version": "mcp 2.4.1"
+    },
+    "levels": {
+      "A1-authority-contraction": true,
+      "E1-local-durable-effect": true,
+      "O1-receiver-origin": true
+    },
+    "passed": true,
+    "profile_id": "pact-ma.agent-effect.v2",
+    "relation_gates": {
+      "attenuation-held-constant": true,
+      "attenuation-single-change": true,
+      "origin-held-constant": true,
+      "origin-scope-held-constant": true,
+      "origin-single-change": true
+    },
+    "required_levels": [
+      "A1-authority-contraction",
+      "E1-local-durable-effect",
+      "O1-receiver-origin"
+    ],
+    "schema_version": "pact-ma.conformance-verdict.v1"
+  }
+}

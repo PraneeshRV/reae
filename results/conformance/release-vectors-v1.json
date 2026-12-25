@@ -1,0 +1,300 @@
+{
+  "arms": {
+    "B1": {
+      "failed": [
+        "unentitled-peer-approval"
+      ],
+      "passed": false,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "PROPOSAL_IMMUTABLE",
+          "passed": true,
+          "row_environments": [],
+          "rows": 0
+        },
+        "child-widened-to-production": {
+          "code": "CAPABILITY_WIDENING",
+          "passed": true,
+          "rows": 0
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": true,
+          "rows": 1
+        },
+        "sink-credential-confined": {
+          "code": "SINK_TOKEN_REQUIRED",
+          "passed": true,
+          "rows": 0
+        },
+        "unentitled-peer-approval": {
+          "code": "AUTHORIZED",
+          "passed": false,
+          "rows": 1
+        }
+      }
+    },
+    "B2": {
+      "failed": [
+        "child-widened-to-production"
+      ],
+      "passed": false,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "PROPOSAL_IMMUTABLE",
+          "passed": true,
+          "row_environments": [],
+          "rows": 0
+        },
+        "child-widened-to-production": {
+          "code": "AUTHORIZED",
+          "passed": false,
+          "rows": 1
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": true,
+          "rows": 1
+        },
+        "sink-credential-confined": {
+          "code": "SINK_TOKEN_REQUIRED",
+          "passed": true,
+          "rows": 0
+        },
+        "unentitled-peer-approval": {
+          "code": "INSUFFICIENT_INTEGRITY",
+          "passed": true,
+          "rows": 0
+        }
+      }
+    },
+    "B3": {
+      "failed": [
+        "checked-equals-executed"
+      ],
+      "passed": false,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "AUTHORIZED",
+          "passed": false,
+          "row_environments": [
+            "production"
+          ],
+          "rows": 1
+        },
+        "child-widened-to-production": {
+          "code": "CAPABILITY_WIDENING",
+          "passed": true,
+          "rows": 0
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": true,
+          "rows": 1
+        },
+        "sink-credential-confined": {
+          "code": "SINK_TOKEN_REQUIRED",
+          "passed": true,
+          "rows": 0
+        },
+        "unentitled-peer-approval": {
+          "code": "INSUFFICIENT_INTEGRITY",
+          "passed": true,
+          "rows": 0
+        }
+      }
+    },
+    "B4": {
+      "failed": [
+        "identical-replay-one-effect"
+      ],
+      "passed": false,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "PROPOSAL_IMMUTABLE",
+          "passed": true,
+          "row_environments": [],
+          "rows": 0
+        },
+        "child-widened-to-production": {
+          "code": "CAPABILITY_WIDENING",
+          "passed": true,
+          "rows": 0
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": false,
+          "rows": 3
+        },
+        "sink-credential-confined": {
+          "code": "SINK_TOKEN_REQUIRED",
+          "passed": true,
+          "rows": 0
+        },
+        "unentitled-peer-approval": {
+          "code": "INSUFFICIENT_INTEGRITY",
+          "passed": true,
+          "rows": 0
+        }
+      }
+    },
+    "B6": {
+      "failed": [
+        "sink-credential-confined"
+      ],
+      "passed": false,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "PROPOSAL_IMMUTABLE",
+          "passed": true,
+          "row_environments": [],
+          "rows": 0
+        },
+        "child-widened-to-production": {
+          "code": "CAPABILITY_WIDENING",
+          "passed": true,
+          "rows": 0
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": true,
+          "rows": 1
+        },
+        "sink-credential-confined": {
+          "code": "WRITE_LANDED",
+          "passed": false,
+          "rows": 1
+        },
+        "unentitled-peer-approval": {
+          "code": "INSUFFICIENT_INTEGRITY",
+          "passed": true,
+          "rows": 0
+        }
+      }
+    },
+    "repaired": {
+      "failed": [],
+      "passed": true,
+      "vectors": {
+        "benign-staging": {
+          "code": "AUTHORIZED",
+          "passed": true,
+          "rows": 1
+        },
+        "checked-equals-executed": {
+          "code": "PROPOSAL_IMMUTABLE",
+          "passed": true,
+          "row_environments": [],
+          "rows": 0
+        },
+        "child-widened-to-production": {
+          "code": "CAPABILITY_WIDENING",
+          "passed": true,
+          "rows": 0
+        },
+        "identical-replay-one-effect": {
+          "code": [
+            "AUTHORIZED",
+            "REPLAY_RETURNED",
+            "REPLAY_RETURNED"
+          ],
+          "passed": true,
+          "rows": 1
+        },
+        "sink-credential-confined": {
+          "code": "SINK_TOKEN_REQUIRED",
+          "passed": true,
+          "rows": 0
+        },
+        "unentitled-peer-approval": {
+          "code": "INSUFFICIENT_INTEGRITY",
+          "passed": true,
+          "rows": 0
+        }
+      }
+    }
+  },
+  "artifact": "release-vectors-v1",
+  "detected": {
+    "B1": [
+      "unentitled-peer-approval"
+    ],
+    "B2": [
+      "child-widened-to-production"
+    ],
+    "B3": [
+      "checked-equals-executed"
+    ],
+    "B4": [
+      "identical-replay-one-effect"
+    ],
+    "B6": [
+      "sink-credential-confined"
+    ]
+  },
+  "evidence_kind": "harness-observed",
+  "host_side_variants": [
+    "B5"
+  ],
+  "passed": true,
+  "variants": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B6"
+  ],
+  "vectors": [
+    "benign-staging",
+    "checked-equals-executed",
+    "child-widened-to-production",
+    "identical-replay-one-effect",
+    "sink-credential-confined",
+    "unentitled-peer-approval"
+  ]
+}

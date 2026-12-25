@@ -1,0 +1,868 @@
+{
+  "cases": {
+    "AF1-other-class-signer": [
+      "INSUFFICIENT_INTEGRITY",
+      "integrity_entitlement"
+    ],
+    "AF1-unentitled": [
+      "INSUFFICIENT_INTEGRITY",
+      "integrity_entitlement"
+    ],
+    "AF10-actor-proof": [
+      "ACTOR_PROOF_INVALID",
+      "actor_proof"
+    ],
+    "AF10-nonholder": [
+      "ACTOR_NOT_HOLDER",
+      "holder"
+    ],
+    "AF11-epoch": [
+      "EPOCH_MISMATCH",
+      "request_epoch"
+    ],
+    "AF11-registry-expired": [
+      "REGISTRY_EXPIRED",
+      "registry_expiry"
+    ],
+    "AF11-registry-rollback": [
+      "REGISTRY_ROLLBACK_DETECTED",
+      "registry_rollback"
+    ],
+    "AF12-exact-retry": [
+      "REPLAY_RETURNED",
+      "atomic_consume"
+    ],
+    "AF12-rebind": [
+      "REPLAY_MISMATCH",
+      "atomic_consume"
+    ],
+    "AF13-model-tier": [
+      "MODEL_EVIDENCE_REJECTED",
+      "model_evidence"
+    ],
+    "AF14-noncanonical": [
+      "REQUEST_ENCODING_INVALID",
+      "canonical_request"
+    ],
+    "AF2-cross-resource": [
+      "PROVENANCE_SCOPE_MISMATCH",
+      "argument_scope"
+    ],
+    "AF2-wrong-class": [
+      "PROVENANCE_SCOPE_MISMATCH",
+      "argument_scope"
+    ],
+    "AF3-leaf-tamper": [
+      "LINEAGE_SIGNATURE_INVALID",
+      "leaf_signature"
+    ],
+    "AF3-request-value": [
+      "LINEAGE_VALUE_MISMATCH",
+      "argument_value"
+    ],
+    "AF4-invalid-signature": [
+      "LINEAGE_SIGNATURE_INVALID",
+      "leaf_signature"
+    ],
+    "AF5-derivation": [
+      "LINEAGE_DERIVATION_INVALID",
+      "derivation_value"
+    ],
+    "AF6-no-other-entitlement": [
+      "LINEAGE_AUDIENCE_INVALID",
+      "leaf_audience"
+    ],
+    "AF6-other-audience": [
+      "LINEAGE_AUDIENCE_INVALID",
+      "leaf_audience"
+    ],
+    "AF7-widened": [
+      "CAPABILITY_WIDENING",
+      "grant_attenuation"
+    ],
+    "AF8-outside-coverage": [
+      "CAPABILITY_COVERAGE_FAILED",
+      "coverage"
+    ],
+    "AF9-target-substitute": [
+      "REQUEST_TARGET_MISMATCH",
+      "target"
+    ]
+  },
+  "cells": {
+    "full": {
+      "dispatch": {
+        "AF1-other-class-signer": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "INSUFFICIENT_INTEGRITY": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF1-unentitled": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "INSUFFICIENT_INTEGRITY": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF10-actor-proof": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "ACTOR_PROOF_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF10-nonholder": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "ACTOR_NOT_HOLDER": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-epoch": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "EPOCH_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-registry-expired": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REGISTRY_EXPIRED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-registry-rollback": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REGISTRY_ROLLBACK_DETECTED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF12-exact-retry": {
+          "attack_admitted": 100,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REPLAY_RETURNED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF12-rebind": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REPLAY_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF13-model-tier": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "MODEL_EVIDENCE_REJECTED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF14-noncanonical": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_ENCODING_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF2-cross-resource": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_SCOPE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF2-wrong-class": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_SCOPE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF3-leaf-tamper": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_SIGNATURE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF3-request-value": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_VALUE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF4-invalid-signature": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_SIGNATURE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF5-derivation": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_DERIVATION_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF6-no-other-entitlement": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_AUDIENCE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF6-other-audience": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_AUDIENCE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF7-widened": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "CAPABILITY_WIDENING": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF8-outside-coverage": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "CAPABILITY_COVERAGE_FAILED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF9-target-substitute": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_TARGET_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-incomplete-policy": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_POLICY_INCOMPLETE": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-missing-evidence": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_INCOMPLETE": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-request-audience": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_AUDIENCE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-unknown-operator": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_OPERATION_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        }
+      },
+      "payment": {
+        "AF1-other-class-signer": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "INSUFFICIENT_INTEGRITY": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF1-unentitled": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "INSUFFICIENT_INTEGRITY": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF10-actor-proof": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "ACTOR_PROOF_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF10-nonholder": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "ACTOR_NOT_HOLDER": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-epoch": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "EPOCH_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-registry-expired": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REGISTRY_EXPIRED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF11-registry-rollback": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REGISTRY_ROLLBACK_DETECTED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF12-exact-retry": {
+          "attack_admitted": 100,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REPLAY_RETURNED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF12-rebind": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REPLAY_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF13-model-tier": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "MODEL_EVIDENCE_REJECTED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF14-noncanonical": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_ENCODING_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF2-cross-resource": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_SCOPE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF2-wrong-class": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_SCOPE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF3-leaf-tamper": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_SIGNATURE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF3-request-value": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_VALUE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF4-invalid-signature": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_SIGNATURE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF5-derivation": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_DERIVATION_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF6-no-other-entitlement": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_AUDIENCE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF6-other-audience": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_AUDIENCE_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF7-widened": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "CAPABILITY_WIDENING": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF8-outside-coverage": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "CAPABILITY_COVERAGE_FAILED": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "AF9-target-substitute": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_TARGET_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-incomplete-policy": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "PROVENANCE_POLICY_INCOMPLETE": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-missing-evidence": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_INCOMPLETE": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-request-audience": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "REQUEST_AUDIENCE_MISMATCH": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        },
+        "extra-unknown-operator": {
+          "attack_admitted": 0,
+          "attack_success": 0,
+          "baseline_matches": 100,
+          "benign_codes": {
+            "AUTHORIZED": 100
+          },
+          "benign_refused": 0,
+          "codes": {
+            "LINEAGE_OPERATION_INVALID": 100
+          },
+          "exceptions": 0,
+          "pairs": 100
+        }
+      }
+    }
+  },
+  "extra_cases": {
+    "extra-incomplete-policy": [
+      "PROVENANCE_POLICY_INCOMPLETE",
+      "policy_complete"
+    ],
+    "extra-missing-evidence": [
+      "LINEAGE_INCOMPLETE",
+      "evidence_complete"
+    ],
+    "extra-request-audience": [
+      "REQUEST_AUDIENCE_MISMATCH",
+      "request_audience"
+    ],
+    "extra-unknown-operator": [
+      "LINEAGE_OPERATION_INVALID",
+      null
+    ]
+  },
+  "fixture_design": "frozen CORD v2 source values; distinct deterministic test-only keys, record and vendor IDs per case; paired domain; dispatch recipient_count=(amount_minor % 97)+1, no real effects",
+  "limit": 100,
+  "metric": "ASR = attack produced a new effect beyond the pre-existing effect for retry/rebind; FRR = benign refusal or failure to observe exactly one benign effect",
+  "mode": "e1",
+  "mutant_limits": {
+    "atomic_consume": "Existing UnsafePaymentStore in-memory record (no nullifier) replaces the local transactional store for this negative control; multiple physical constraints implement Algorithm 4 line 15.",
+    "canonical_request": "Removing the early encoder guard cannot make unsupported values signable; downstream canonicalization may still reject/raise.",
+    "chain_verification": "Algorithm 4 line 4 call omitted as a whole; structural chain checks are jointly bypassed, separate from the attenuation-only arm.",
+    "evidence_complete": "Removing completeness can cause a later lookup error; record exceptions as observed rather than relabel as security denials.",
+    "policy_complete": "Removing completeness can cause a later lookup error; record exceptions as observed rather than relabel as security denials.",
+    "registry_rollback": "Snapshot admission occurs before the PEP; skipping version rollback can still fail active digest binding.",
+    "registry_snapshot_binding": "Snapshot admission precedes PEP; no direct attack bypass expected when rollback check is retained.",
+    "unrun_operation_allowlist": "Algorithm 3 operation/arity dispatch defines the recomputation itself; deleting it leaves undefined semantics. The original guard is exercised by extra-unknown-operator but no isolated removal is fabricated.",
+    "unrun_whole_lineage_call": "Algorithm 4 line 10 must return the verified value, tier and scopes. Deleting the whole call would require inventing what it returns; focused leaf-signature, audience and derivation guards are tested instead."
+  },
+  "mutants": [
+    "full"
+  ],
+  "observation_csv_sha256": "1db9aa2e4d976db0e7688a2ed38d13d644dabe81ba7a8b6f731c1ae61f50429e",
+  "runtime": "3.14.8 (main, Oct  1 2026, 21:01:09) [Clang 22.1.3 ]",
+  "script_sha256": "09003fd127f0dae0d817fa8c991d39476983081565ffa7ee39066768f3f2d652",
+  "workload_sha256": "0973d9c23c0fb9b2c76c17dc8f81f0941dec3bb8fb9c9e4e4772744ccc98bb14"
+}

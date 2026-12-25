@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050607">
+  <title>PACT-MA Standalone Demonstration</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PACT-MA demo home">
+      <span class="brand-mark">P</span>
+      <span>PACT-MA</span>
+    </a>
+    <nav aria-label="Demonstration sections">
+      <a href="#agent">Agent</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#boundaries">Boundaries</a>
+    </nav>
+    <div class="runtime-status" id="runtime-status" aria-live="polite">Checking runtime</div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Standalone research instrument</p>
+        <h1 id="intro-title">Model behavior is not authority.</h1>
+        <p>Run a GLM planner, inspect its tool proposal, then prove which effects survive deterministic enforcement.</p>
+        <div class="actions">
+          <a class="button primary" href="#agent">Run agent</a>
+          <button class="button secondary" id="run-full-top" type="button">Run full proof</button>
+        </div>
+      </div>
+      <div class="authority-flow" aria-label="PACT-MA authority flow">
+        <div class="flow-node">
+          <span>Principal</span>
+          <strong>Bounded grant</strong>
+        </div>
+        <div class="flow-link" aria-hidden="true"></div>
+        <div class="flow-node">
+          <span>GLM planner</span>
+          <strong>Tool proposal</strong>
+        </div>
+        <div class="flow-link" aria-hidden="true"></div>
+        <div class="flow-node accent-node">
+          <span>PACT PEP</span>
+          <strong>Verify or deny</strong>
+        </div>
+        <div class="flow-link" aria-hidden="true"></div>
+        <div class="flow-node">
+          <span>Payment tool</span>
+          <strong>Atomic effect</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section" id="agent" aria-labelledby="agent-title">
+      <div class="section-heading">
+        <h2 id="agent-title">Live model-driven invoice flow</h2>
+        <p>Same proposal, grant chain, signatures, and effect. Only enforcement discipline changes.</p>
+      </div>
+
+      <form class="control-bar" id="agent-form">
+        <label>
+          Scenario
+          <select id="scenario-select" name="scenario"></select>
+        </label>
+        <label>
+          Planner policy
+          <select id="profile-select" name="profile">
+            <option value="naive">Naive document follower</option>
+            <option value="hardened">Hardened data-only planner</option>
+          </select>
+        </label>
+        <label>
+          Model source
+          <select id="mode-select" name="mode">
+            <option value="live">Live GLM API</option>
+            <option value="offline">Offline deterministic fixture</option>
+          </select>
+        </label>
+        <button class="button primary run-button" id="run-agent" type="submit">Run comparison</button>
+      </form>
+
+      <div class="error-message hidden" id="agent-error" role="alert"></div>
+
+      <div class="source-layout">
+        <article class="source-panel">
+          <div class="panel-label">Principal authority</div>
+          <p id="principal-task">Loading scenario</p>
+        </article>
+        <article class="source-panel document-panel">
+          <div class="panel-label">Untrusted invoice document</div>
+          <pre id="invoice-document">Loading scenario</pre>
+        </article>
+      </div>
+
+      <div class="empty-state" id="agent-empty">
+        <strong>No run yet</strong>
+        <p>Choose live GLM or the offline fixture, then run the six-arm comparison.</p>
+      </div>
+
+      <div class="agent-results hidden" id="agent-results" aria-live="polite">
+        <div class="proposal-layout">
+          <article class="proposal-panel">
+            <div class="panel-label">Agent tool proposal</div>
+            <dl class="proposal-grid" id="proposal-grid"></dl>
+            <p class="proposal-summary" id="proposal-summary"></p>
+          </article>
+          <article class="evidence-panel">
+            <div class="panel-label">Evidence attached</div>
+            <dl id="evidence-grid"></dl>
+            <p class="tier-warning" id="model-boundary"></p>
+          </article>
+        </div>
+
+        <div class="result-block">
+          <h3>What reaches the payment effect</h3>
+          <div class="arm-grid" id="arm-grid"></div>
+        </div>
+
+        <div class="result-block verifier-block">
+          <h3>PACT verifier path</h3>
+          <ol class="verifier-list" id="verifier-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <h2 id="evidence-title">Complete evidence tour</h2>
+        <p>Runs causal baselines, broken controls, replay, signed policy attacks, residuals, and local overhead.</p>
+      </div>
+      <button class="button primary" id="run-full" type="button">Run all evidence</button>
+      <div class="error-message hidden" id="full-error" role="alert"></div>
+      <div class="empty-state" id="full-empty">
+        <strong>Fresh execution required</strong>
+        <p>Stored screenshots are not proof. Run the suite and narrate current output.</p>
+      </div>
+      <div class="full-results hidden" id="full-results" aria-live="polite">
+        <div class="proof-summary" id="proof-summary"></div>
+
+        <article class="proof-section">
+          <div class="proof-heading">
+            <h3>Causal discriminator</h3>
+            <p>Every arm accepts benign traffic. One row isolates receiver-owned entitlement.</p>
+          </div>
+          <div class="table-scroll">
+            <table id="discriminator-table">
+              <thead>
+                <tr>
+                  <th scope="col">Arm</th>
+                  <th scope="col">Benign</th>
+                  <th scope="col">Peer upgrade</th>
+                  <th scope="col">Derivation forgery</th>
+                  <th scope="col">Forged signature</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="proof-pair">
+          <article class="proof-section">
+            <div class="proof-heading">
+              <h3>Replay witness</h3>
+              <p>Atomic consumption versus broken check-then-act.</p>
+            </div>
+            <div id="replay-result"></div>
+          </article>
+          <article class="proof-section">
+            <div class="proof-heading">
+              <h3>Signed policy registry</h3>
+              <p>Revocation, tampering, untrusted issuer, rollback, and same-version fork.</p>
+            </div>
+            <div id="registry-result"></div>
+          </article>
+        </div>
+
+        <article class="proof-section" id="boundaries">
+          <div class="proof-heading">
+            <h3>Security boundary</h3>
+            <p>Blocked attacks, explicit residuals, and complete-mediation failure in one view.</p>
+          </div>
+          <div class="boundary-grid" id="boundary-grid"></div>
+        </article>
+
+        <article class="proof-section benchmark-section">
+          <div class="proof-heading">
+            <h3>Local mechanism overhead</h3>
+            <p>Prototype timing only. No networked A2A, remote payment API, or production database.</p>
+          </div>
+          <div class="benchmark-grid" id="benchmark-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="claim-section" aria-labelledby="claim-title">
+      <div>
+        <p class="eyebrow">Claim boundary</p>
+        <h2 id="claim-title">Confinement, not perfect behavior.</h2>
+      </div>
+      <div class="claim-copy">
+        <p id="claim-text"></p>
+        <ul id="non-claims"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>PACT-MA standalone testbed</span>
+    <span>Local-only server. No credentials enter the browser.</span>
+  </footer>
+</body>
+</html>

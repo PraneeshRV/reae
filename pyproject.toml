@@ -1,0 +1,26 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+follow_imports = "skip"
+files = [
+    "src/pact",
+    "src/pact_lab",
+    "scripts/pact_guide_demo.py",
+    "scripts/pact_benchmark.py",
+    "scripts/pact_discriminator.py",
+    "scripts/pact_registry_demo.py",
+    "scripts/pact_lab.py",
+    "scripts/assemble_comparative_result.py",
+    "scripts/pact_conformance.py",
+    "scripts/check_replay_model.py",
+    "scripts/paper_statistics.py",
+    "scripts/demo_results.py",
+    "scripts/verify.py",
+]

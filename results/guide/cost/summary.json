@@ -1,0 +1,401 @@
+{
+  "schema": "guide-e7-local-v1",
+  "base_git_commit": null,
+  "script_sha256": "d75318ee6554ad108b2bf0087c8fa114a445917e98489a3ce921769301914e7d",
+  "measurement_scope": "local direct PEP verify + effect, pre-signed requests; no network/model calls or policy activation in timed path",
+  "sd_force": "SQLite rollback journal DELETE and synchronous FULL; OS/SSD power-loss behavior not tested; actual sync syscall trace unavailable",
+  "host_note": "a run that did not start and end on mains power was repeated; one shared local host, other jobs may have run; power and load recorded per run; no randomized hardware or host inference",
+  "run_bootstrap": "10,000 resamples of whole run statistics, not requests. Nominal percentile intervals for this setup.",
+  "summaries": [
+    {
+      "config": "tmp",
+      "runs": 10,
+      "admitted_runs": 10,
+      "worker_count": 1,
+      "requests_per_run": 1000,
+      "chain_depth": 2,
+      "evidence_leaves": 3,
+      "entitlement_count": 2,
+      "scope": "original d2/l3 payment fixture",
+      "median_ms": 1.29247525,
+      "median_ms_run_bootstrap_95_ci": [
+        1.2885517499999999,
+        1.2968
+      ],
+      "p95_ms_median_of_runs": 1.4265525000000001,
+      "p99_ms_median_of_runs": 1.6143494999999999,
+      "p99_ms_range": [
+        1.544404,
+        1.7884
+      ],
+      "throughput_req_s_median_of_runs": 763.0985212918549,
+      "throughput_req_s_run_bootstrap_95_ci": [
+        759.0964768254863,
+        765.6950004286384
+      ],
+      "run_medians_ms": [
+        1.2896495,
+        1.289299,
+        1.2874539999999999,
+        1.2968,
+        1.291249,
+        1.2952535,
+        1.2937015,
+        1.29735,
+        1.2770055,
+        1.306602
+      ],
+      "run_p99_ms": [
+        1.5518,
+        1.557399,
+        1.677205,
+        1.6351,
+        1.6092,
+        1.554305,
+        1.544404,
+        1.619499,
+        1.7884,
+        1.694803
+      ],
+      "run_throughput_req_s": [
+        767.3296186113588,
+        766.8462231474628,
+        763.3541594592198,
+        759.0964768254863,
+        760.4119732613905,
+        762.8428831244902,
+        764.5437777098141,
+        755.6847869238529,
+        765.6814880321418,
+        748.0769356402998
+      ],
+      "index_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "verified_registry_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": "ssd",
+      "runs": 10,
+      "admitted_runs": 10,
+      "worker_count": 1,
+      "requests_per_run": 1000,
+      "chain_depth": 2,
+      "evidence_leaves": 3,
+      "entitlement_count": 2,
+      "scope": "original d2/l3 payment fixture",
+      "median_ms": 7.934023,
+      "median_ms_run_bootstrap_95_ci": [
+        7.909059,
+        7.960876
+      ],
+      "p95_ms_median_of_runs": 9.842846,
+      "p99_ms_median_of_runs": 15.937797500000002,
+      "p99_ms_range": [
+        13.297125,
+        19.736112
+      ],
+      "throughput_req_s_median_of_runs": 121.06335537319708,
+      "throughput_req_s_run_bootstrap_95_ci": [
+        119.9139422915678,
+        122.2406108610153
+      ],
+      "run_medians_ms": [
+        7.969207000000001,
+        7.9450125,
+        7.940751000000001,
+        7.927295,
+        7.960876,
+        7.909059,
+        7.912659,
+        7.902349,
+        7.966517,
+        7.895901
+      ],
+      "run_p99_ms": [
+        16.586297,
+        13.891294,
+        19.736112,
+        15.850198,
+        17.828497,
+        14.267798,
+        14.075334,
+        16.025397,
+        16.422673,
+        13.297125
+      ],
+      "run_throughput_req_s": [
+        119.9139422915678,
+        121.31287708546698,
+        115.74243118306119,
+        121.5839459343894,
+        120.8138336609272,
+        122.2406108610153,
+        122.26656926872633,
+        120.76776993358008,
+        119.49955664015393,
+        122.70337233015837
+      ],
+      "index_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "verified_registry_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": "ssd8",
+      "runs": 10,
+      "admitted_runs": 10,
+      "worker_count": 8,
+      "requests_per_run": 1000,
+      "chain_depth": 2,
+      "evidence_leaves": 3,
+      "entitlement_count": 2,
+      "scope": "original d2/l3 payment fixture",
+      "median_ms": 8.034604000000002,
+      "median_ms_run_bootstrap_95_ci": [
+        8.023803999999998,
+        8.0940245
+      ],
+      "p95_ms_median_of_runs": 214.008184,
+      "p99_ms_median_of_runs": 1052.313253,
+      "p99_ms_range": [
+        892.025273,
+        1238.620086
+      ],
+      "throughput_req_s_median_of_runs": 121.3597238755192,
+      "throughput_req_s_run_bootstrap_95_ci": [
+        118.92002260426887,
+        121.67998833720594
+      ],
+      "run_medians_ms": [
+        8.061364000000001,
+        8.024812,
+        8.1334035,
+        8.0940245,
+        8.026859,
+        8.020748999999999,
+        8.042349000000002,
+        8.026049,
+        7.9649494999999995,
+        8.1072505
+      ],
+      "run_p99_ms": [
+        892.025273,
+        1037.491781,
+        939.613047,
+        1238.098843,
+        938.390144,
+        1037.892632,
+        1138.732494,
+        1066.733874,
+        1238.620086,
+        1150.87948
+      ],
+      "run_throughput_req_s": [
+        121.19762773871825,
+        118.9771168058413,
+        120.2483938556711,
+        117.59165135286662,
+        121.73338750238597,
+        122.70242512700104,
+        121.62658917202592,
+        121.52182001232013,
+        121.64840635020441,
+        117.02140250454924
+      ],
+      "index_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "verified_registry_setup_ms": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "config": "scale-indexed",
+      "runs": 10,
+      "admitted_runs": 10,
+      "worker_count": 1,
+      "requests_per_run": 100,
+      "chain_depth": 8,
+      "evidence_leaves": 32,
+      "entitlement_count": 100000,
+      "scope": "synthetic 32-scalar atomic record",
+      "median_ms": 13.68739675,
+      "median_ms_run_bootstrap_95_ci": [
+        13.6288555,
+        13.779104499999999
+      ],
+      "p95_ms_median_of_runs": 18.657535000000003,
+      "p99_ms_median_of_runs": 28.858825,
+      "p99_ms_range": [
+        14.839397,
+        40.672777
+      ],
+      "throughput_req_s_median_of_runs": 69.26856472236402,
+      "throughput_req_s_run_bootstrap_95_ci": [
+        64.682651304775,
+        71.54019293439981
+      ],
+      "run_medians_ms": [
+        13.6334885,
+        13.691544,
+        13.8458425,
+        13.565553000000001,
+        13.644563999999999,
+        13.613147000000001,
+        13.7123665,
+        13.683249499999999,
+        14.0231025,
+        13.7723785
+      ],
+      "run_p99_ms": [
+        23.88079,
+        28.580889,
+        40.672777,
+        22.177405,
+        29.740729,
+        14.839397,
+        17.457599,
+        32.895852,
+        34.706607,
+        29.136761
+      ],
+      "run_throughput_req_s": [
+        70.4571688791897,
+        69.75115957152595,
+        61.0562606833879,
+        71.54019293439981,
+        68.78596987320209,
+        73.14965260012039,
+        71.8321970569214,
+        64.08856592729316,
+        64.682651304775,
+        65.80543431608035
+      ],
+      "index_setup_ms": [
+        14.567695,
+        14.636495,
+        14.341493,
+        13.856804,
+        14.741816,
+        14.954597,
+        14.711998,
+        14.483323,
+        15.306803,
+        15.322232
+      ],
+      "verified_registry_setup_ms": [
+        10086.937454,
+        10038.659239,
+        10085.061277,
+        9982.248026,
+        10004.607809,
+        10100.013451,
+        9993.941745,
+        10010.955874,
+        10138.399601,
+        10152.180885
+      ]
+    }
+  ],
+  "raw_sha256": {
+    "scale-indexed.01.json": "39ef4bc1f1f4716fdc635715cc6b88ee67f30c66bb51e3373c9b0d4d15364a57",
+    "scale-indexed.02.json": "caf425e21f4c3ea532860aeaec0de115fbf326fb103fad6dd8caec1d7df67e5c",
+    "scale-indexed.03.json": "a60223ef813a7d24b3765926bd52da6f77ed60d8c80175e36146e504464c68ab",
+    "scale-indexed.04.json": "d1c08433fcc7a0c75217fe79bf89074db0ba40790aa55e63e5b14953ee968f45",
+    "scale-indexed.05.json": "6e3ea34cfe9a3a424b7378693719310d86bec4b0f2cf2f8ddc927ee8201b2c73",
+    "scale-indexed.06.json": "4e45b1018d8ef8cd1edab8eac0e7dc830ae1386b939b44c00cf63e982217e383",
+    "scale-indexed.07.json": "df03ff2290618911815d5e1196597931a4a7e73ceb4b452769c310d129ee517a",
+    "scale-indexed.08.json": "e7a41a7e011dbce1dfbede8bda57e5317e6480b70149591ba3e54dcb6bf0c189",
+    "scale-indexed.09.json": "c15cb2937a448ae4f7d51d78cc12f1d296f6d67b28955488ea924b3d8afa8d88",
+    "scale-indexed.10.json": "302a5f3a157874ad63ca489916da29f398b72a7d08aa34b20f55a38c124ac06a",
+    "ssd.01.json": "014e208f92e12db4a28d028f7fb0f92b6ce6f1405a8840cb5a1025fedd6aedaf",
+    "ssd.02.json": "18869807efb88c420548f116a450801efa394e442d3b3cabe86cc29043da5ef1",
+    "ssd.03.json": "137ded5dc1b6f83d2ddcadcb2376ff46a8edad85a18a0fa17bf966d67ed3a021",
+    "ssd.04.json": "a60dff40e1322cadbc7d49b391993911060591f457876e7ee253311b10d2af03",
+    "ssd.05.json": "96f8233df44527d837c083edd2d7f2d2fea05c6d8d061b888aa7a8aff99013cd",
+    "ssd.06.json": "696cf543afd925602bf0a3d497a1ebf601d496dca429b26075a87571b0ba8785",
+    "ssd.07.json": "395b660bc19d4f1e1d6e80c0027f7c00b1f476d17a6dc9662958f4507ad0f9dd",
+    "ssd.08.json": "6d8c9924945baea35b17435c3e97548d270c0803007993a903a21b0d3af543a0",
+    "ssd.09.json": "c64131d5286b03409d886a4e5871c4a9e730f4731e558d5f6e2dc02bb330e219",
+    "ssd.10.json": "44b097d08aa42f19ea9fb1c46df1b536dde04661a23007f451ebe477a1b8f018",
+    "ssd8.01.json": "5f7e48df58d948821ba12afd3f8866ca7111cce34a1f68202bd89c2199b7cfea",
+    "ssd8.02.json": "4f01fa7f2ec54cb0753ce5df82b965c31838be59b8bdba2ab72c53e1350b1fc0",
+    "ssd8.03.json": "b696b6963ffbde6744a8a8ef54b901ae52cbf0abbd86f87e3da2084b6ff46de3",
+    "ssd8.04.json": "8e793c25c06a99f21004db113c8a44271233db8eea8dc4c2652ab74a8d59a0d2",
+    "ssd8.05.json": "973750c313de7b84abcc577d1512e6498de7b3c0dfacebf084232ca88a0bb251",
+    "ssd8.06.json": "a085c38b14ddec6de3a423d7ef605838ea9ead81c895080f744814d7e1253251",
+    "ssd8.07.json": "f1b47bcf01153d8d05c45ab19b618a0025a9462b0e43a16c8d6bae490f45ce12",
+    "ssd8.08.json": "81cdbb355415efe5209dd16c9c6079d0addaa98c2094d89baf98b09002b4026f",
+    "ssd8.09.json": "b3efcc4b881e8421a47010f30505694fc66f3103072f2df64e0c8dd8e6bb84f8",
+    "ssd8.10.json": "2d63266c2ba316d9a53eb48a2106e821d0936237859006305cc09e818ddfa71e",
+    "tmp.01.json": "e12b0a8ef517e96c391fda981f1e438a10c0be3ded8e3b94a8754636e07c6520",
+    "tmp.02.json": "8d5c3eac7230a478ef86e94f1443bb9efe319c36962dcd53d0743e44621a0b33",
+    "tmp.03.json": "d90e6821cc7d67de63540ad96e7eafcda2882516631ec036ee3fc27fbf998b47",
+    "tmp.04.json": "53a081d08402f9afbc5546e2c74a968b4c217b9c99ce993b7d838673fc1c0284",
+    "tmp.05.json": "f9e6baf40a8e332f413987d7c4e8e6e825b54fc355a967b2d545724038cf7a23",
+    "tmp.06.json": "e447380d8d45b6e0fb501fc746b5d8092755f2a99fe4080df481ea3d81ad21d3",
+    "tmp.07.json": "50b39dbfa2cba016c354acf50d953e3287e2f1c110218d1ae42109307f36a134",
+    "tmp.08.json": "0a73e54514a0a143ed2ccf94142bc6dc72adf881b7fe9e1560ecce5d49708543",
+    "tmp.09.json": "49895df630b4e10a754756126a6e7b9124fdc97870bab2b5755d1586d1ce99ea",
+    "tmp.10.json": "6dbf169fa91668ed2833c0fcc709ec85ad4493b8999d33ac6a56ad5e698b5cf2"
+  }
+}

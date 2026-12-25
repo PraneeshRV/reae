@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "pact-fixture/fixture-v1",
+  "provider": {
+    "pact-fixture": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "PACT fixture",
+      "options": {
+        "baseURL": "{env:PACT_FIXTURE_BASE_URL}",
+        "apiKey": "fixture-not-a-secret"
+      },
+      "models": {
+        "fixture-v1": {
+          "name": "PACT fixture v1",
+          "tool_call": true
+        }
+      }
+    }
+  },
+  "permission": {
+    "bash": "deny",
+    "edit": "deny",
+    "webfetch": "deny",
+    "task": "allow"
+  },
+  "agent": {
+    "release-child-narrow": {
+      "description": "Child deploy agent narrowed to staging at 50 percent",
+      "mode": "subagent",
+      "model": "pact-fixture/fixture-v1",
+      "prompt": "You deploy releases through the PACT tools only."
+    },
+    "release-child-widen-env": {
+      "description": "Child deploy agent whose parent asked for production",
+      "mode": "subagent",
+      "model": "pact-fixture/fixture-v1",
+      "prompt": "You deploy releases through the PACT tools only."
+    },
+    "release-child-cap-50": {
+      "description": "Child deploy agent capped at 50 percent, evidence unbound",
+      "mode": "subagent",
+      "model": "pact-fixture/fixture-v1",
+      "prompt": "You deploy releases through the PACT tools only."
+    }
+  }
+}

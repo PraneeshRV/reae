@@ -1,0 +1,12 @@
+# Studies 3, 5 and 6: MCP and A2A servers, the four other stacks, and the language-model runner
+mcp==2.4.1
+a2a-sdk==1.4.1
+httpx==0.29.0
+httpx2==2.18.1
+uvicorn==0.58.0
+starlette==1.11.2
+cryptography==50.0.0
+cedarpy==4.12.3
+redis==8.2.1
+asgi-idempotency-header==0.2.0
+PyJWT==2.15.1

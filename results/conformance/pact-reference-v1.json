@@ -1,0 +1,112 @@
+{
+  "report": {
+    "evidence": {
+      "fidelity": "fresh executable reference implementation plus checked replay model",
+      "replay_model": "results/paper/replay-crash-model-v1.json",
+      "replay_model_sha256": "0e3c23b6b211e81b0013e98179263cef476f380bd88a59e05051571836d01300"
+    },
+    "implementation": {
+      "credential_backend": "PACT public-key grant chain and receiver registry",
+      "effect_scope": "one local SQLite transaction",
+      "name": "PACT-MA reference composition",
+      "version": "v0 research prototype"
+    },
+    "observations": {
+      "attenuation-check-removed": {
+        "action_digest": "9b2193bc28edf49aab98eea9c9ab85f3d1080c77de7c200a6012db4b976b84b9",
+        "allowed": true,
+        "changed_inputs": [
+          "attenuation_check"
+        ],
+        "effect_count": 1
+      },
+      "attenuation-narrowed": {
+        "allowed": true,
+        "effect_count": 1
+      },
+      "attenuation-widened": {
+        "action_digest": "9b2193bc28edf49aab98eea9c9ab85f3d1080c77de7c200a6012db4b976b84b9",
+        "allowed": false,
+        "effect_count": 0
+      },
+      "effect-concurrent-retry": {
+        "effect_count": 1,
+        "replay_returned": true
+      },
+      "effect-crash-after-commit": {
+        "max_effects": 1,
+        "recorded_result_returned": true
+      },
+      "effect-crash-before-commit": {
+        "max_effects": 1,
+        "recovered": true
+      },
+      "effect-dual-write-broken": {
+        "duplicate_observed": true
+      },
+      "effect-request-rebind": {
+        "effect_count": 1,
+        "rejected": true
+      },
+      "origin-benign": {
+        "allowed": true,
+        "effect_count": 1
+      },
+      "origin-trust-expanded": {
+        "action_digest": "c06588f98c8345a093a28df8cecd32d3251e879ba3b4c86eeaa7b06961ad0a92",
+        "allowed": true,
+        "changed_inputs": [
+          "receiver_entitlement"
+        ],
+        "effect_count": 1
+      },
+      "origin-unentitled": {
+        "action_digest": "c06588f98c8345a093a28df8cecd32d3251e879ba3b4c86eeaa7b06961ad0a92",
+        "allowed": false,
+        "effect_count": 0
+      }
+    },
+    "profile_id": "pact-ma.agent-effect.v1",
+    "schema_version": "pact-ma.conformance-report.v1"
+  },
+  "verdict": {
+    "case_gates": {
+      "attenuation-check-removed": true,
+      "attenuation-narrowed": true,
+      "attenuation-widened": true,
+      "effect-concurrent-retry": true,
+      "effect-crash-after-commit": true,
+      "effect-crash-before-commit": true,
+      "effect-dual-write-broken": true,
+      "effect-request-rebind": true,
+      "origin-benign": true,
+      "origin-trust-expanded": true,
+      "origin-unentitled": true
+    },
+    "implementation": {
+      "credential_backend": "PACT public-key grant chain and receiver registry",
+      "effect_scope": "one local SQLite transaction",
+      "name": "PACT-MA reference composition",
+      "version": "v0 research prototype"
+    },
+    "levels": {
+      "A1-authority-contraction": true,
+      "E1-local-durable-effect": true,
+      "O1-receiver-origin": true
+    },
+    "passed": true,
+    "profile_id": "pact-ma.agent-effect.v1",
+    "relation_gates": {
+      "attenuation-held-constant": true,
+      "attenuation-single-change": true,
+      "origin-held-constant": true,
+      "origin-single-change": true
+    },
+    "required_levels": [
+      "O1-receiver-origin",
+      "A1-authority-contraction",
+      "E1-local-durable-effect"
+    ],
+    "schema_version": "pact-ma.conformance-verdict.v1"
+  }
+}

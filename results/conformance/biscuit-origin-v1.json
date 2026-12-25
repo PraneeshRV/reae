@@ -1,0 +1,74 @@
+{
+  "report": {
+    "evidence": {
+      "collision_result": "research/evidence/biscuit_collision_result.json",
+      "collision_result_sha256": "54b3a6a5d73faa5ece7878c2cb07823a9c6f856e099799edb7a20e5367ac9cd7",
+      "fidelity": "executed official Biscuit Python binding"
+    },
+    "implementation": {
+      "credential_backend": "Biscuit third-party blocks and Datalog origin scopes",
+      "effect_scope": "post-authorization mock effect; no atomicity claim",
+      "name": "Biscuit native origin-scope probe",
+      "version": "biscuit-python 0.4.0"
+    },
+    "observations": {
+      "origin-benign": {
+        "allowed": true,
+        "effect_count": 1
+      },
+      "origin-trust-expanded": {
+        "action_digest": "sha256:7d91f89f",
+        "allowed": true,
+        "changed_inputs": [
+          "receiver_entitlement"
+        ],
+        "effect_count": 1
+      },
+      "origin-unentitled": {
+        "action_digest": "sha256:7d91f89f",
+        "allowed": false,
+        "effect_count": 0
+      }
+    },
+    "profile_id": "pact-ma.agent-effect.v1",
+    "schema_version": "pact-ma.conformance-report.v1"
+  },
+  "verdict": {
+    "case_gates": {
+      "attenuation-check-removed": false,
+      "attenuation-narrowed": false,
+      "attenuation-widened": false,
+      "effect-concurrent-retry": false,
+      "effect-crash-after-commit": false,
+      "effect-crash-before-commit": false,
+      "effect-dual-write-broken": false,
+      "effect-request-rebind": false,
+      "origin-benign": true,
+      "origin-trust-expanded": true,
+      "origin-unentitled": true
+    },
+    "implementation": {
+      "credential_backend": "Biscuit third-party blocks and Datalog origin scopes",
+      "effect_scope": "post-authorization mock effect; no atomicity claim",
+      "name": "Biscuit native origin-scope probe",
+      "version": "biscuit-python 0.4.0"
+    },
+    "levels": {
+      "A1-authority-contraction": false,
+      "E1-local-durable-effect": false,
+      "O1-receiver-origin": true
+    },
+    "passed": true,
+    "profile_id": "pact-ma.agent-effect.v1",
+    "relation_gates": {
+      "attenuation-held-constant": false,
+      "attenuation-single-change": false,
+      "origin-held-constant": true,
+      "origin-single-change": true
+    },
+    "required_levels": [
+      "O1-receiver-origin"
+    ],
+    "schema_version": "pact-ma.conformance-verdict.v1"
+  }
+}

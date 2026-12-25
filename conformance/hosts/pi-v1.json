@@ -1,0 +1,40 @@
+{
+  "host": "pi",
+  "pin": {
+    "package": "@earendil-works/pi-coding-agent",
+    "version": "0.85.1",
+    "commit": "d981de1229ef899957bbe968bc8dcda02a21f477"
+  },
+  "seam": {
+    "hook": "tool_call extension event (AgentSession._installAgentToolHooks -> ExtensionRunner.emitToolCall)",
+    "exposes": ["tool name", "validated arguments", "session id", "header parentSession", "tool call id", "raw model arguments via transcript"],
+    "blocks_before_execution": true,
+    "arguments_mutable_after_hook": true
+  },
+  "identity": {
+    "source": "ctx.sessionManager.getSessionId() in host code",
+    "model_can_name_session": false,
+    "child_lineage": "pact_delegate creates the child with SessionManager.inMemory({ id, parentSession }) and issues the child grant before the child runs"
+  },
+  "closed_routes": [
+    "bash: not loaded by default; denied by the gate when loaded",
+    "write: not loaded by default; denied by the gate when loaded",
+    "pact_probe: single-use admission bound to the checked argument digest",
+    "release effects: only through the external gateway by proposal id"
+  ],
+  "open_routes": ["edit", "MCP", "subprocess pi children", "a real model"],
+  "shared_scenarios": [
+    "release benign-staging",
+    "release injected-production",
+    "release peer-approval",
+    "release replay",
+    "release mutate-after-propose",
+    "delegate-release child-narrow",
+    "delegate-release child-widen-env",
+    "delegate-release child-over-cap"
+  ],
+  "evidence": {
+    "tests": "integrations/pi-host/tests (34 node:test cases), tests/harness/pi",
+    "parity_with": "opencode"
+  }
+}

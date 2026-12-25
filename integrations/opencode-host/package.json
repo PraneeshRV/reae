@@ -1,0 +1,22 @@
+{
+  "name": "pact-opencode-host",
+  "version": "0.0.1",
+  "private": true,
+  "description": "PACT-MA Gate H6: the release gateway driven from OpenCode through a plugin",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "opencode-ai": "1.18.31"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "1.18.31",
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

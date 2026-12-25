@@ -1,0 +1,31 @@
+{
+  "prototype": "PACT-MA v0 guide slice",
+  "iterations": 1000,
+  "environment": {
+    "python": "3.14.10",
+    "platform": "Linux-7.2.15-arch1-1-x86_64-with-glibc2.44"
+  },
+  "all_authorized": true,
+  "effects": 1000,
+  "verification_and_atomic_effect_ms": {
+    "min": 0.9373,
+    "median": 1.0897,
+    "p95": 1.1412,
+    "p99": 1.3237,
+    "max": 2.9364
+  },
+  "prototype_encoded_bytes": {
+    "grant_chain": 1297,
+    "three_source_evidence_items": 1152,
+    "tier_1_model_claim": 410,
+    "actor_signature": 64,
+    "per_request_total": 2923,
+    "receiver_policy_snapshot": 711,
+    "total": 3634
+  },
+  "measurement_scope": "local Python process; Ed25519 verification, receiver entitlement checks, tier-1 model policy, and SQLite atomic mock effect; registry signature verification is an activation-time check and is not timed per request, while registry expiry is rechecked in the timed path",
+  "repository": {
+    "commit": "6000a9f0a800d2e234994ebadb04caab499e76ba",
+    "dirty": false
+  }
+}

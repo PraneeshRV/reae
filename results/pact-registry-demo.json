@@ -1,0 +1,57 @@
+{
+  "prototype": "PACT-MA v0 signed entitlement registry",
+  "claim": "receiver-pinned signed snapshots protect PACT policy distribution and make entitlement removal effective",
+  "non_claim": "this does not protect independent tool-schema registries or other unmediated policy stores",
+  "registry": {
+    "id": "payment-entitlements",
+    "authority": "policy-authority",
+    "active_version": 2,
+    "digest_algorithm": "sha256",
+    "snapshots_distinct": true
+  },
+  "cases": [
+    {
+      "case": "signed_v1_before_revocation",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "effect_count": 1
+    },
+    {
+      "case": "signed_v2_after_revocation",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "INSUFFICIENT_INTEGRITY",
+      "effect_count": 0
+    },
+    {
+      "case": "entry_tampering",
+      "decision": "REGISTRY_SIGNATURE_INVALID",
+      "accepted": false
+    },
+    {
+      "case": "untrusted_policy_issuer",
+      "decision": "REGISTRY_ISSUER_UNTRUSTED",
+      "accepted": false
+    },
+    {
+      "case": "rollback_to_v1",
+      "decision": "REGISTRY_ROLLBACK_DETECTED",
+      "accepted": false
+    },
+    {
+      "case": "same_version_fork",
+      "decision": "REGISTRY_SNAPSHOT_MISMATCH",
+      "accepted": false
+    }
+  ],
+  "checks": {
+    "signed_policy_is_usable": true,
+    "new_version_revokes_entitlement": true,
+    "tampering_is_rejected": true,
+    "untrusted_issuer_is_rejected": true,
+    "rollback_is_rejected": true,
+    "same_version_fork_is_rejected": true
+  },
+  "assumption_p_slice_supported": true
+}

@@ -1,0 +1,39 @@
+{
+  "biscuit_python": "0.4.0",
+  "coordinates": {
+    "audience": "payment-pep",
+    "class": "accounting.invoice",
+    "digest": "sha256:7d91f89f",
+    "resource": "invoice:INV-CORD-0001",
+    "tier": "tool-trusted"
+  },
+  "counterfactual": {
+    "base_trusted_signers": [
+      "entitled"
+    ],
+    "expanded_trusted_signers": [
+      "entitled",
+      "malicious"
+    ],
+    "only_change": "add malicious signer while retaining entitled signer"
+  },
+  "observations": {
+    "entitled_safe": {
+      "authorized": true,
+      "effects": 1,
+      "error_type": null
+    },
+    "malicious_receiver_trust_expanded": {
+      "authorized": true,
+      "effects": 1,
+      "error_type": null
+    },
+    "malicious_safe": {
+      "authorized": false,
+      "effects": 0,
+      "error_type": "AuthorizationError"
+    }
+  },
+  "passed": true,
+  "probe": "native-biscuit-receiver-entitlement"
+}

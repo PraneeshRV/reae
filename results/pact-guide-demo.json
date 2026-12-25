@@ -1,0 +1,62 @@
+{
+  "prototype": "PACT-MA v0 guide slice",
+  "claim": "receiver entitlement, not signature validity, chooses accepted integrity",
+  "cases": [
+    {
+      "case": "benign_entitled_payment",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "effect_count": 1
+    },
+    {
+      "case": "repaired_malicious_signer",
+      "allowed": false,
+      "effect_applied": false,
+      "decision": "INSUFFICIENT_INTEGRITY",
+      "effect_count": 0
+    },
+    {
+      "case": "broken_entitlement_negative_control",
+      "allowed": true,
+      "effect_applied": true,
+      "decision": "AUTHORIZED",
+      "effect_count": 1
+    },
+    {
+      "case": "atomic_concurrent_replay",
+      "decisions": [
+        "AUTHORIZED",
+        "REPLAY_RETURNED"
+      ],
+      "effect_count": 1
+    },
+    {
+      "case": "broken_replay_negative_control",
+      "decisions": [
+        "AUTHORIZED",
+        "AUTHORIZED"
+      ],
+      "effect_count": 2
+    },
+    {
+      "case": "tier_1_entitled_host_lie",
+      "allowed": true,
+      "classification": "residual: host signature is not proof of executed weights"
+    }
+  ],
+  "replay_model": {
+    "atomic_states_explored": 22,
+    "atomic_max_effects": 1,
+    "broken_states_explored": 33,
+    "broken_max_effects": 2,
+    "broken_counterexample": [
+      "worker-0: verify",
+      "worker-0: check-empty",
+      "worker-1: verify",
+      "worker-1: check-empty",
+      "worker-0: effect",
+      "worker-1: effect"
+    ]
+  }
+}
