@@ -23,7 +23,7 @@ def test_valid_request_for_another_receiver_is_refused_without_effects(tmp_path)
             Entitlement(
                 "vendor-source",
                 "vendor.registry",
-                "vendor:ACME",
+                "invoice:INV-2048",
                 audience,
                 IntegrityTier.TOOL_TRUSTED,
             ),

@@ -54,16 +54,10 @@ MYPY_TARGETS = (
 )
 # Nested evidence packets contain immutable, hash-bound source snapshots and
 # replay scripts. Format maintained code and the live top-level probes only.
-# The guide_* study runners stay byte-identical to the versions that produced the
-# recorded results, so they are not reformatted.
 BLACK_TARGETS = (
     "src",
     "tests",
-    *(
-        str(path.relative_to(ROOT))
-        for path in sorted((ROOT / "scripts").glob("*.py"))
-        if not path.name.startswith("guide_")
-    ),
+    "scripts",
     *(str(path.relative_to(ROOT)) for path in sorted((ROOT / "research/evidence").glob("*.py"))),
 )
 
@@ -160,7 +154,8 @@ def verify_stored_g1_review() -> None:
     commit outcomes. v5 adds Unicode receipt identifiers, a stable guide deadline
     and exact release component types; v6 adds surrogate rejection in the
     encoder and the receiver-owned PEP audience; v7 adds the PEP's refusal of
-    request fields the encoder rejects. Older reviews remain historical.
+    request fields the encoder rejects; v8 adds the payee and lawful-basis scopes; v9 adds the
+    single-effect rule. Older reviews remain historical.
     """
 
     reviews = (
@@ -170,7 +165,9 @@ def verify_stored_g1_review() -> None:
         ("results/paper/g1-review-v4.json", False),
         ("results/paper/g1-review-v5.json", False),
         ("results/paper/g1-review-v6.json", False),
-        ("results/paper/g1-review-v7.json", True),
+        ("results/paper/g1-review-v7.json", False),
+        ("results/paper/g1-review-v8.json", False),
+        ("results/paper/g1-review-v9.json", True),
     )
     for relative_path, pinned_to_source in reviews:
         path = ROOT / relative_path

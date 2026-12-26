@@ -19,7 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
 import httpx2  # noqa: E402
-from guide_e7_cost import bootstrap, environment, on_mains, power, quantile, wait_for_mains  # noqa: E402
+from guide_e7_cost import (
+    bootstrap,
+    environment,
+    on_mains,
+    power,
+    quantile,
+    wait_for_mains,
+)  # noqa: E402
 from guide_stacks import Server  # noqa: E402
 from mcp import Client  # noqa: E402
 from mcp.client.streamable_http import streamable_http_client  # noqa: E402
@@ -58,9 +65,11 @@ async def one_run(directory: Path, workers: int, total: int) -> dict:
         wall = perf_counter_ns() - started
         import sqlite3
 
-        effects = sqlite3.connect(server.db).execute(
-            "SELECT COUNT(*), COUNT(DISTINCT request_id) FROM payment_effects"
-        ).fetchone()
+        effects = (
+            sqlite3.connect(server.db)
+            .execute("SELECT COUNT(*), COUNT(DISTINCT request_id) FROM payment_effects")
+            .fetchone()
+        )
     finally:
         server.stop()
     assert all(b["code"] == "AUTHORIZED" for _, b in rows) and effects == (total, total)
@@ -93,9 +102,7 @@ def main() -> None:
         mine = [r for r in runs if r["workers"] == workers]
         trip = [median(r["round_trip_ns"]) / 1e6 for r in mine]
         pep = [median(r["pep_ns"]) / 1e6 for r in mine]
-        share = [
-            median(q / t for q, t in zip(r["pep_ns"], r["round_trip_ns"])) for r in mine
-        ]
+        share = [median(q / t for q, t in zip(r["pep_ns"], r["round_trip_ns"])) for r in mine]
         rate = [a.requests / (r["wall_ns"] / 1e9) for r in mine]
         out.append(
             {

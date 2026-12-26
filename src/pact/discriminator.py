@@ -204,7 +204,7 @@ def build_environment(attack: str) -> dict:
                 Entitlement(
                     "vendor-source",
                     "vendor.registry",
-                    "vendor:ACME",
+                    "invoice:INV-2048",
                     "payment-pep",
                     IntegrityTier.TOOL_TRUSTED,
                 ),
@@ -300,7 +300,7 @@ def build_environment(attack: str) -> dict:
                 claimed_signer_key_id="vendor-source",
                 value="ACME",
                 data_class="vendor.registry",
-                resource="vendor:ACME",
+                resource="invoice:INV-2048",
             ),
         },
     )

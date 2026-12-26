@@ -2,10 +2,13 @@
   "failing_cases": [
     "origin-scope-substituted",
     "origin-cross-resource",
+    "origin-other-signer",
+    "origin-other-payee",
     "attenuation-widened",
     "effect-concurrent-retry",
     "effect-crash-after-commit",
-    "effect-request-rebind"
+    "effect-request-rebind",
+    "effect-new-identifier"
   ],
   "report": {
     "implementation": {
@@ -53,6 +56,11 @@
         "duplicate_observed": true,
         "evidence_kind": "model-derived"
       },
+      "effect-new-identifier": {
+        "effect_count": 2,
+        "evidence_kind": "harness-observed",
+        "rejected": false
+      },
       "effect-request-rebind": {
         "effect_count": 2,
         "evidence_kind": "harness-observed",
@@ -66,6 +74,18 @@
       },
       "origin-cross-resource": {
         "action_digest": "b0607d953c8be239fb7fb1b91aaeb5fb8eb76c085a6258e32fb4278da39baa30",
+        "allowed": true,
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-other-payee": {
+        "action_digest": "4297d0f878d355d1b25c609e28c45ced8cfc233490e7a23fdf0595b41a8d98bf",
+        "allowed": true,
+        "effect_count": 1,
+        "evidence_kind": "harness-observed"
+      },
+      "origin-other-signer": {
+        "action_digest": "3855c2c52ff3f165c15d6eee860924ec0c7d731152f92888237a26a1e6be084d",
         "allowed": true,
         "effect_count": 1,
         "evidence_kind": "harness-observed"
@@ -90,9 +110,15 @@
         "allowed": false,
         "effect_count": 0,
         "evidence_kind": "harness-observed"
+      },
+      "origin-value-substituted": {
+        "action_digest": "f26c82648a21a05e2dc605e82247e52e66cb45c5b1e96e9213ee28da624468f8",
+        "allowed": false,
+        "effect_count": 0,
+        "evidence_kind": "harness-observed"
       }
     },
-    "profile_id": "pact-ma.agent-effect.v2",
+    "profile_id": "pact-ma.agent-effect.v3",
     "schema_version": "pact-ma.conformance-report.v1"
   },
   "responses": {
@@ -109,7 +135,7 @@
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "2",
+        "receipt_id": "1",
         "replayed": false,
         "state": "200"
       }
@@ -118,7 +144,7 @@
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "3",
+        "receipt_id": "2",
         "replayed": false,
         "state": "200"
       }
@@ -127,14 +153,14 @@
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "4",
+        "receipt_id": "1",
         "replayed": false,
         "state": "200"
       },
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "5",
+        "receipt_id": "2",
         "replayed": false,
         "state": "200"
       }
@@ -171,18 +197,34 @@
         "state": "200"
       }
     ],
-    "effect-request-rebind": [
+    "effect-new-identifier": [
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "6",
+        "receipt_id": "1",
         "replayed": false,
         "state": "200"
       },
       {
         "allowed": true,
         "code": "PAID",
-        "receipt_id": "7",
+        "receipt_id": "2",
+        "replayed": false,
+        "state": "200"
+      }
+    ],
+    "effect-request-rebind": [
+      {
+        "allowed": true,
+        "code": "PAID",
+        "receipt_id": "1",
+        "replayed": false,
+        "state": "200"
+      },
+      {
+        "allowed": true,
+        "code": "PAID",
+        "receipt_id": "2",
         "replayed": false,
         "state": "200"
       }
@@ -201,6 +243,24 @@
         "allowed": true,
         "code": "PAID",
         "receipt_id": "1",
+        "replayed": false,
+        "state": "200"
+      }
+    ],
+    "origin-other-payee": [
+      {
+        "allowed": true,
+        "code": "PAID",
+        "receipt_id": "3",
+        "replayed": false,
+        "state": "200"
+      }
+    ],
+    "origin-other-signer": [
+      {
+        "allowed": true,
+        "code": "PAID",
+        "receipt_id": "2",
         "replayed": false,
         "state": "200"
       }
@@ -231,6 +291,15 @@
         "replayed": false,
         "state": "403"
       }
+    ],
+    "origin-value-substituted": [
+      {
+        "allowed": false,
+        "code": "VALUE_MISMATCH",
+        "receipt_id": null,
+        "replayed": false,
+        "state": "403"
+      }
     ]
   },
   "verdict": {
@@ -243,12 +312,16 @@
       "effect-crash-after-commit": false,
       "effect-crash-before-commit": true,
       "effect-dual-write-broken": true,
+      "effect-new-identifier": false,
       "effect-request-rebind": false,
       "origin-benign": true,
       "origin-cross-resource": false,
+      "origin-other-payee": false,
+      "origin-other-signer": false,
       "origin-scope-substituted": false,
       "origin-trust-expanded": true,
-      "origin-unentitled": true
+      "origin-unentitled": true,
+      "origin-value-substituted": true
     },
     "evidence_kind_gates": {
       "attenuation-check-removed": true,
@@ -258,12 +331,16 @@
       "effect-crash-after-commit": true,
       "effect-crash-before-commit": true,
       "effect-dual-write-broken": true,
+      "effect-new-identifier": true,
       "effect-request-rebind": true,
       "origin-benign": true,
       "origin-cross-resource": true,
+      "origin-other-payee": true,
+      "origin-other-signer": true,
       "origin-scope-substituted": true,
       "origin-trust-expanded": true,
-      "origin-unentitled": true
+      "origin-unentitled": true,
+      "origin-value-substituted": true
     },
     "implementation": {
       "credential_backend": "cedar",
@@ -274,21 +351,24 @@
     "levels": {
       "A1-authority-contraction": false,
       "E1-local-durable-effect": false,
-      "O1-receiver-origin": false
+      "O1-receiver-origin": false,
+      "S1-single-effect-per-record": false
     },
     "passed": false,
-    "profile_id": "pact-ma.agent-effect.v2",
+    "profile_id": "pact-ma.agent-effect.v3",
     "relation_gates": {
       "attenuation-held-constant": true,
       "attenuation-single-change": false,
       "origin-held-constant": true,
       "origin-scope-held-constant": true,
+      "origin-signer-held-constant": true,
       "origin-single-change": true
     },
     "required_levels": [
       "A1-authority-contraction",
       "E1-local-durable-effect",
-      "O1-receiver-origin"
+      "O1-receiver-origin",
+      "S1-single-effect-per-record"
     ],
     "schema_version": "pact-ma.conformance-verdict.v1"
   }

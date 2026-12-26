@@ -189,6 +189,12 @@ the outcome of a *remote* effect knowable, and adds no busy or abort state to ei
 A local transaction boundary is why unavailable and unknown collapse into one case here; they
 separate again at G2.
 
+**Optional rule (2026-12-26).** The statement above is per request identifier. A receiver can also allow one
+effect per record: `EffectSchema.once_per` (`once_per_invoice` for payments, `once_per_campaign` for dispatch)
+adds a unique index on that argument, checked in the same transaction, and a further effect is refused with
+`EFFECT_ALREADY_RECORDED`. The rule is off by default. `tests/pact/test_single_payment.py` carries it and `M29`
+restores the defect. The TLA+ model covers one request key and does not cover this rule.
+
 ## P4 — tier-1 model claim
 
 **Statement.** An accepted tier-1 claim is signed by a receiver-entitled host, names an allowed
@@ -218,8 +224,14 @@ a requester that supplied the requirement would be supplying both sides of the c
 `PaymentProvenancePolicy` and `_verify_argument_evidence` in `src/pact/pep.py`,
 `DispatchProvenancePolicy` in `src/pact/dispatch.py`.
 
-**Failure witness.** A vendor source, entitled at `TOOL_TRUSTED` on `vendor.registry` /
-`vendor:ACME`, signs the truthful payment amount under its own class and resource. Before the check
+**Second failure witness (2026-12-26).** The requirement itself must not be derived from the argument it
+governs. The payment policy asked for `vendor:{request.vendor}`, so a genuine registry record about
+any other vendor was accepted as the payee, and the dispatch policy used one register resource for every
+campaign. Both now require the record of the invoice or campaign being acted on.
+`tests/pact/test_payee_binding.py` carries both; `M27` and `M28` restore the defects.
+
+**Failure witness.** A vendor source, entitled at `TOOL_TRUSTED` on `vendor.registry` for the
+same invoice, signs the truthful payment amount under its own class and resource. Before the check
 this was `AUTHORIZED` with one effect row. It is now `PROVENANCE_SCOPE_MISMATCH` with none.
 `tests/pact/test_provenance_scope.py` carries the four-row table; `M14` in `scripts/g1_review.py`
 deletes the check and the gate reports it.

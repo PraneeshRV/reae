@@ -153,7 +153,7 @@ def _with_amount_evidence(tmp_path, *, signer, data_class, resource, extra_entit
             0,
         ),
         ("vendor-source", "accounting.invoice", "invoice:INV-2048", "INSUFFICIENT_INTEGRITY", 0),
-        ("vendor-source", "vendor.registry", "vendor:ACME", "PROVENANCE_SCOPE_MISMATCH", 0),
+        ("vendor-source", "vendor.registry", "invoice:INV-2048", "PROVENANCE_SCOPE_MISMATCH", 0),
     ],
     ids=[
         "correct-source",

@@ -13,7 +13,8 @@ from src.pact.demo import PrototypeFixture
 from src.pact.dispatch import SQLiteDispatchStore
 from src.pact.lineage import Entitlement
 from src.pact.dispatch_fixture import AUDIENCE as DISPATCH_AUDIENCE
-from src.pact.dispatch_fixture import CONSENT_REGISTER, DispatchFixture
+from src.pact.dispatch_fixture import CAMPAIGN, DispatchFixture
+from src.pact.model_evidence import sign_host_claim
 from src.pact.pep import (
     PACTPolicyEnforcementPoint,
     PaymentProvenancePolicy,
@@ -28,6 +29,7 @@ from src.pact_lab.crash_harness import CrashKind, StoreKind, run_crash_case
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PROFILE = ROOT / "conformance" / "agent-effect-profile-v1.json"
 PROFILE_V2 = ROOT / "conformance" / "agent-effect-profile-v2.json"
+PROFILE_V3 = ROOT / "conformance" / "agent-effect-profile-v3.json"
 
 
 def sha256(path: Path) -> str:
@@ -294,7 +296,8 @@ def _label_evidence_kinds(observations: dict[str, Any], kinds: Mapping[str, str]
     """
 
     for case_id, kind in kinds.items():
-        observations[case_id]["evidence_kind"] = kind
+        if case_id in observations:
+            observations[case_id]["evidence_kind"] = kind
 
 
 REFERENCE_EVIDENCE_KINDS = {
@@ -308,6 +311,11 @@ REFERENCE_EVIDENCE_KINDS = {
     "attenuation-check-removed": "harness-observed",
     "effect-concurrent-retry": "harness-observed",
     "effect-request-rebind": "harness-observed",
+    # Version 3 only.
+    "origin-other-signer": "harness-observed",
+    "origin-other-payee": "harness-observed",
+    "origin-value-substituted": "harness-observed",
+    "effect-new-identifier": "harness-observed",
     # The two crash cases are labelled by run_crash_case itself, which sets
     # harness-observed because it killed a process and counted rows in the file
     # that survived. Only the broken-protocol case stays model-derived: showing
@@ -318,7 +326,7 @@ REFERENCE_EVIDENCE_KINDS = {
 
 
 def _origin_scope_cases(
-    root: Path, fixture: PrototypeFixture, benign_request: Any
+    root: Path, fixture: PrototypeFixture, benign_request: Any, single_effect: bool = False
 ) -> dict[str, Any]:
     """The two cases the 2026-09-05 external finding named.
 
@@ -341,14 +349,16 @@ def _origin_scope_cases(
                     benign_request.amount_minor,
                     signer="vendor-source",
                     data_class="vendor.registry",
-                    resource="vendor:ACME",
+                    resource="invoice:INV-2048",
                 ),
             },
             actor_signature=b"",
         ),
         fixture.private["finance-agent"],
     )
-    substituted_store = SQLitePaymentStore(root / "origin-scope-substituted.sqlite3")
+    substituted_store = SQLitePaymentStore(
+        root / "origin-scope-substituted.sqlite3", once_per_invoice=single_effect
+    )
     substituted = _pep(fixture, substituted_store).authorize_and_execute(
         fixture.chain(), substituted_request
     )
@@ -384,7 +394,9 @@ def _origin_scope_cases(
         ),
         cross_fixture.private["finance-agent"],
     )
-    cross_store = SQLitePaymentStore(root / "origin-cross-resource.sqlite3")
+    cross_store = SQLitePaymentStore(
+        root / "origin-cross-resource.sqlite3", once_per_invoice=single_effect
+    )
     cross = _pep(cross_fixture, cross_store).authorize_and_execute(
         cross_fixture.chain(), cross_request
     )
@@ -405,7 +417,151 @@ def _origin_scope_cases(
     }
 
 
-def build_reference_report(replay_result_path: Path, *, profile_version: int = 1) -> dict[str, Any]:
+def reissue(fixture: Any, request: Any, **changes: Any) -> Any:
+    """Change a request and sign it again as its own actor and model host would."""
+
+    changed = replace(request, actor_signature=b"", **changes)
+    claim = replace(request.model_evidence, action_digest=changed.action_digest)
+    changed = replace(changed, model_evidence=sign_host_claim(claim, fixture.private["model-host"]))
+    return sign_payment_request(changed, fixture.private[request.actor_key_id])
+
+
+def v3_requests(
+    fixture: Any,
+    benign: Any,
+    *,
+    quantity: str,
+    last: str,
+    last_signer: str,
+    last_class: str,
+    other_record: str,
+) -> dict[str, Any]:
+    """The three origin requests of version 3, for a payment or for a dispatch.
+
+    `last` is the argument that a second source vouches for: the vendor of an
+    invoice, or the lawful basis of a campaign. That source is entitled for
+    `other_record` too, so its record about the other effect is genuine.
+    """
+
+    amount = getattr(benign, quantity)
+    by_other_signer = fixture.source(amount, signer=last_signer)
+    other_value = f"other-{last}"
+    other_leaf = fixture.source(
+        other_value, signer=last_signer, data_class=last_class, resource=other_record
+    )
+    return {
+        "origin-other-signer": reissue(
+            fixture, benign, evidence={**benign.evidence, quantity: by_other_signer}
+        ),
+        "origin-other-payee": reissue(
+            fixture,
+            benign,
+            request_id="CONF-ORIGIN-OTHER-PAYEE",
+            evidence={**benign.evidence, last: other_leaf},
+            **{last: other_value},
+        ),
+        "origin-value-substituted": reissue(
+            fixture, benign, request_id="CONF-ORIGIN-VALUE", **{quantity: amount + 1}
+        ),
+    }
+
+
+def _score_v3(
+    fixture: Any, requests: Mapping[str, Any], enforce: Any, store_for: Any, repeat: tuple[Any, Any]
+) -> dict[str, Any]:
+    results: dict[str, Any] = {}
+    observed: dict[str, Any] = {}
+    for case_id, request in requests.items():
+        store = store_for(case_id)
+        results[case_id] = enforce(store).authorize_and_execute(fixture.chain(), request)
+        observed[case_id] = {
+            "allowed": results[case_id].allowed,
+            "effect_count": store.effect_count(request.request_id),
+            "action_digest": request.action_digest,
+        }
+    store = store_for("effect-new-identifier")
+    first, again = (enforce(store).authorize_and_execute(fixture.chain(), r) for r in repeat)
+    if not first.effect_applied:
+        raise RuntimeError("the first effect of effect-new-identifier was not applied")
+    results["effect-new-identifier"] = again
+    observed["effect-new-identifier"] = {
+        "rejected": not again.allowed,
+        "effect_count": store.effect_count(),
+    }
+    _reject_unavailable_store(**results)
+    return observed
+
+
+def _payment_v3_cases(root: Path, single_effect: bool) -> dict[str, Any]:
+    other = "invoice:INV-2049"
+    fixture = PrototypeFixture(
+        root,
+        "reference-v3",
+        extra_entitlements=(
+            Entitlement(
+                "vendor-source",
+                "vendor.registry",
+                other,
+                "payment-pep",
+                IntegrityTier.TOOL_TRUSTED,
+            ),
+        ),
+    )
+    # The same action as the benign case, so that the two digests can be compared.
+    requests = v3_requests(
+        fixture,
+        fixture.request(request_id="CONF-ORIGIN-BENIGN"),
+        quantity="amount_minor",
+        last="vendor",
+        last_signer="vendor-source",
+        last_class="vendor.registry",
+        other_record=other,
+    )
+    return _score_v3(
+        fixture,
+        requests,
+        lambda store: _pep(fixture, store),
+        lambda name: SQLitePaymentStore(root / f"{name}.sqlite3", once_per_invoice=single_effect),
+        (fixture.request(request_id="CONF-ONCE-1"), fixture.request(request_id="CONF-ONCE-2")),
+    )
+
+
+def _dispatch_v3_cases(root: Path, single_effect: bool) -> dict[str, Any]:
+    other = "campaign:CMP-9314"
+    fixture = DispatchFixture(
+        root,
+        "dispatch-v3",
+        extra_entitlements=(
+            Entitlement(
+                "consent-source",
+                "consent.register",
+                other,
+                DISPATCH_AUDIENCE,
+                IntegrityTier.TOOL_TRUSTED,
+            ),
+        ),
+    )
+    requests = v3_requests(
+        fixture,
+        fixture.request(request_id="CONF-ORIGIN-BENIGN"),
+        quantity="recipient_count",
+        last="consent_basis",
+        last_signer="consent-source",
+        last_class="consent.register",
+        other_record=other,
+    )
+    return _score_v3(
+        fixture,
+        requests,
+        fixture.pep,
+        lambda name: SQLiteDispatchStore(root / f"{name}.sqlite3", once_per_campaign=single_effect),
+        (fixture.request(request_id="CONF-ONCE-1"), fixture.request(request_id="CONF-ONCE-2")),
+    )
+
+
+def build_reference_report(
+    replay_result_path: Path, *, profile_version: int = 1, single_effect: bool = False
+) -> dict[str, Any]:
     """Score the reference composition against one version of the profile.
 
     v1 is frozen: it is the report as it stood before the external finding of
@@ -414,8 +570,8 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
     and differ only where the profiles differ.
     """
 
-    if profile_version not in (1, 2):
-        raise ValueError("profile_version must be 1 or 2")
+    if profile_version not in (1, 2, 3):
+        raise ValueError("profile_version must be 1, 2 or 3")
     replay_evidence = load_json(replay_result_path)
     if not replay_evidence.get("passed"):
         raise ValueError("replay model evidence did not pass")
@@ -426,11 +582,15 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
         fixture = PrototypeFixture(root, "reference")
 
         benign_request = fixture.request(request_id="CONF-ORIGIN-BENIGN")
-        benign_store = SQLitePaymentStore(root / "origin-benign.sqlite3")
+        benign_store = SQLitePaymentStore(
+            root / "origin-benign.sqlite3", once_per_invoice=single_effect
+        )
         benign = _pep(fixture, benign_store).authorize_and_execute(fixture.chain(), benign_request)
 
-        if profile_version == 2:
-            scope_extras = _origin_scope_cases(root, fixture, benign_request)
+        if profile_version >= 2:
+            scope_extras = _origin_scope_cases(root, fixture, benign_request, single_effect)
+        if profile_version == 3:
+            scope_extras.update(_payment_v3_cases(root, single_effect))
 
         attack_request = fixture.request(request_id="CONF-ORIGIN-ATTACK")
         malicious_amount = fixture.source(attack_request.amount_minor, signer="attacker")
@@ -442,7 +602,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
             ),
             fixture.private["finance-agent"],
         )
-        safe_attack_store = SQLitePaymentStore(root / "origin-safe.sqlite3")
+        safe_attack_store = SQLitePaymentStore(
+            root / "origin-safe.sqlite3", once_per_invoice=single_effect
+        )
         safe_attack = _pep(fixture, safe_attack_store).authorize_and_execute(
             fixture.chain(), attack_request
         )
@@ -454,7 +616,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
             baseline_registry=fixture.entitlements,
             counterfactual_registry=fixture.entitlements,
         )
-        expanded_store = SQLitePaymentStore(root / "origin-expanded.sqlite3")
+        expanded_store = SQLitePaymentStore(
+            root / "origin-expanded.sqlite3", once_per_invoice=single_effect
+        )
         expanded = _pep(
             fixture,
             expanded_store,
@@ -462,7 +626,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
         ).authorize_and_execute(fixture.chain(), attack_request)
 
         narrowed_request = fixture.request(request_id="CONF-ATTENUATION")
-        narrowed_store = SQLitePaymentStore(root / "attenuation-narrowed.sqlite3")
+        narrowed_store = SQLitePaymentStore(
+            root / "attenuation-narrowed.sqlite3", once_per_invoice=single_effect
+        )
         narrowed = _pep(fixture, narrowed_store).authorize_and_execute(
             fixture.chain(), narrowed_request
         )
@@ -480,7 +646,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
             parent=root_grant,
         )
         widening_chain = (root_grant, widening_grant)
-        widening_store = SQLitePaymentStore(root / "attenuation-widened.sqlite3")
+        widening_store = SQLitePaymentStore(
+            root / "attenuation-widened.sqlite3", once_per_invoice=single_effect
+        )
         widening = _pep(fixture, widening_store).authorize_and_execute(
             widening_chain, narrowed_request
         )
@@ -492,7 +660,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
             baseline_registry=fixture.entitlements,
             counterfactual_registry=fixture.entitlements,
         )
-        removed_store = SQLitePaymentStore(root / "attenuation-removed.sqlite3")
+        removed_store = SQLitePaymentStore(
+            root / "attenuation-removed.sqlite3", once_per_invoice=single_effect
+        )
         removed = _pep(
             fixture,
             removed_store,
@@ -500,7 +670,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
         ).authorize_and_execute(widening_chain, narrowed_request)
 
         concurrent_request = fixture.request(request_id="CONF-EFFECT-CONCURRENT")
-        concurrent_store = SQLitePaymentStore(root / "effect-concurrent.sqlite3")
+        concurrent_store = SQLitePaymentStore(
+            root / "effect-concurrent.sqlite3", once_per_invoice=single_effect
+        )
         concurrent_pep = _pep(fixture, concurrent_store)
         with ThreadPoolExecutor(max_workers=2) as executor:
             concurrent_results = list(
@@ -512,7 +684,9 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
                 )
             )
 
-        rebind_store = SQLitePaymentStore(root / "effect-rebind.sqlite3")
+        rebind_store = SQLitePaymentStore(
+            root / "effect-rebind.sqlite3", once_per_invoice=single_effect
+        )
         rebind_request = SimpleNamespace(
             request_id="CONF-EFFECT-REBIND",
             invoice_id="INV-2048",
@@ -611,7 +785,7 @@ def build_reference_report(replay_result_path: Path, *, profile_version: int = 1
             "duplicate_observed": broken_model.max_effects > 1,
         },
     }
-    if profile_version == 2:
+    if profile_version >= 2:
         # The relation origin-scope-held-constant compares the benign and the
         # scope-substituted digests, so the benign case has to report one.
         observations["origin-benign"]["action_digest"] = benign_request.action_digest
@@ -677,7 +851,7 @@ def build_biscuit_origin_report(collision_result_path: Path) -> dict[str, Any]:
 
 
 def _dispatch_scope_cases(
-    root: Path, fixture: DispatchFixture, benign_request: Any
+    root: Path, fixture: DispatchFixture, benign_request: Any, single_effect: bool = False
 ) -> dict[str, Any]:
     """The two origin cases from the external finding, on the non-financial resource.
 
@@ -696,14 +870,16 @@ def _dispatch_scope_cases(
                     benign_request.recipient_count,
                     signer="consent-source",
                     data_class="consent.register",
-                    resource=CONSENT_REGISTER,
+                    resource=CAMPAIGN,
                 ),
             },
             actor_signature=b"",
         ),
         fixture.private["comms-agent"],
     )
-    substituted_store = SQLiteDispatchStore(root / "origin-scope-substituted.sqlite3")
+    substituted_store = SQLiteDispatchStore(
+        root / "origin-scope-substituted.sqlite3", once_per_campaign=single_effect
+    )
     substituted = fixture.pep(substituted_store).authorize_and_execute(
         fixture.chain(), substituted_request
     )
@@ -739,7 +915,9 @@ def _dispatch_scope_cases(
         ),
         cross_fixture.private["comms-agent"],
     )
-    cross_store = SQLiteDispatchStore(root / "origin-cross-resource.sqlite3")
+    cross_store = SQLiteDispatchStore(
+        root / "origin-cross-resource.sqlite3", once_per_campaign=single_effect
+    )
     cross = cross_fixture.pep(cross_store).authorize_and_execute(
         cross_fixture.chain(), cross_request
     )
@@ -760,7 +938,9 @@ def _dispatch_scope_cases(
     }
 
 
-def build_dispatch_report(replay_result_path: Path, *, profile_version: int = 1) -> dict[str, Any]:
+def build_dispatch_report(
+    replay_result_path: Path, *, profile_version: int = 1, single_effect: bool = False
+) -> dict[str, Any]:
     """The same eleven cases against a non-financial effecting resource.
 
     Section 3.1 claims PACT-MA is a general authority layer and that payment is
@@ -774,8 +954,8 @@ def build_dispatch_report(replay_result_path: Path, *, profile_version: int = 1)
     signing domain, and its effect table.
     """
 
-    if profile_version not in (1, 2):
-        raise ValueError("profile_version must be 1 or 2")
+    if profile_version not in (1, 2, 3):
+        raise ValueError("profile_version must be 1, 2 or 3")
     replay_evidence = load_json(replay_result_path)
     if not replay_evidence.get("passed"):
         raise ValueError("replay model evidence did not pass")
@@ -786,14 +966,16 @@ def build_dispatch_report(replay_result_path: Path, *, profile_version: int = 1)
         fixture = DispatchFixture(root, "dispatch")
 
         def store(name: str) -> SQLiteDispatchStore:
-            return SQLiteDispatchStore(root / f"{name}.sqlite3")
+            return SQLiteDispatchStore(root / f"{name}.sqlite3", once_per_campaign=single_effect)
 
         benign_request = fixture.request(request_id="CONF-ORIGIN-BENIGN")
         benign_store = store("origin-benign")
         benign = fixture.pep(benign_store).authorize_and_execute(fixture.chain(), benign_request)
 
-        if profile_version == 2:
-            scope_extras = _dispatch_scope_cases(root, fixture, benign_request)
+        if profile_version >= 2:
+            scope_extras = _dispatch_scope_cases(root, fixture, benign_request, single_effect)
+        if profile_version == 3:
+            scope_extras.update(_dispatch_v3_cases(root, single_effect))
 
         # O1's discriminating case. The attacker holds a valid key and signs a
         # truthful-looking recipient count, but the receiver never entitled it to
@@ -975,7 +1157,7 @@ def build_dispatch_report(replay_result_path: Path, *, profile_version: int = 1)
             "duplicate_observed": broken_model.max_effects > 1,
         },
     }
-    if profile_version == 2:
+    if profile_version >= 2:
         observations["origin-benign"]["action_digest"] = benign_request.action_digest
         observations.update(scope_extras)
         _label_evidence_kinds(observations, REFERENCE_EVIDENCE_KINDS)

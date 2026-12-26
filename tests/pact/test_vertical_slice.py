@@ -162,7 +162,7 @@ def _fixture(
                 Entitlement(
                     signer_key_id="vendor-source",
                     data_class="vendor.registry",
-                    resource="vendor:ACME",
+                    resource="invoice:INV-2048",
                     audience="payment-pep",
                     max_tier=IntegrityTier.TOOL_TRUSTED,
                 ),
@@ -223,7 +223,7 @@ def _fixture(
                 key_id=vendor_source,
                 value="ACME",
                 data_class="vendor.registry",
-                resource="vendor:ACME",
+                resource="invoice:INV-2048",
             ),
         },
     )
@@ -311,7 +311,7 @@ def test_entitled_key_cannot_vouch_for_an_unrelated_class(tmp_path):
         key_id="accounting-source",
         value="ACME",
         data_class="vendor.registry",
-        resource="vendor:ACME",
+        resource="invoice:INV-2048",
     )
     tampered = replace(
         request,

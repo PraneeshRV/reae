@@ -54,21 +54,12 @@ def test_surrogate_substitution_of_signed_leaf_is_refused_at_tier_one(tmp_path):
     world = PrototypeFixture(
         tmp_path,
         "surrogate",
-        extra_entitlements=(
-            Entitlement(
-                "vendor-source",
-                "vendor.registry",
-                f"vendor:{original}",
-                "payment-pep",
-                IntegrityTier.TOOL_TRUSTED,
-            ),
-        ),
     )
     signed = world.source(
         original,
         signer="vendor-source",
         data_class="vendor.registry",
-        resource=f"vendor:{original}",
+        resource="invoice:INV-2048",
     )
     request = world.request()
     request = replace(request, vendor=original, evidence={**request.evidence, "vendor": signed})

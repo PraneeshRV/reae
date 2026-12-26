@@ -442,7 +442,7 @@ def test_lemma_r6_scope_check_is_total_over_security_arguments(tmp_path):
     full = {
         "invoice_id": ArgumentRequirement("accounting.invoice", "invoice:INV-2048"),
         "amount_minor": ArgumentRequirement("accounting.invoice", "invoice:INV-2048"),
-        "vendor": ArgumentRequirement("vendor.registry", "vendor:ACME"),
+        "vendor": ArgumentRequirement("vendor.registry", "invoice:INV-2048"),
     }
 
     for size in range(len(arguments)):

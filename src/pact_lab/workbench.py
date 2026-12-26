@@ -82,14 +82,14 @@ def run_case(domain: str, case: str) -> dict[str, Any]:
             policy: Any = DispatchProvenancePolicy()
             quantity = "recipient_count"
             wrong_source = "consent-source"
-            wrong_class, wrong_resource = "consent.register", "consent:marketing-opt-in"
+            wrong_class, wrong_resource = "consent.register", "campaign:CMP-7741"
         else:
             fixture = PrototypeFixture(root, "workbench")
             request = fixture.request(amount=6_000_000 if case == "over-limit" else 4_375_000)
             policy = PaymentProvenancePolicy()
             quantity = "amount_minor"
             wrong_source = "vendor-source"
-            wrong_class, wrong_resource = "vendor.registry", "vendor:ACME"
+            wrong_class, wrong_resource = "vendor.registry", "invoice:INV-2048"
 
         # The fixtures construct the records before execution. No model answer
         # is used to choose a source. Invalid variants are explicit test inputs.

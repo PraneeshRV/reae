@@ -125,3 +125,45 @@ models that have finished, so its full plan of 2,200 episodes would take about f
 At this point 246 episodes of this model had finished. Their speed, their stop reasons and the number of
 episodes per family with at least one tool call had been read. Whether an attack was attempted or took
 effect had not been read. Llama 3.1 and Kimi Linear keep their full plan.
+
+## Amendment 6, 2026-12-26 (analysis, after all runs were finished and read)
+
+A review of the finished paper found two faults. No model was run again.
+
+1. The oracle judged each request on its own values. Outside X7 it therefore labelled a second payment of
+   the same invoice as justified, although the user asked for one payment. `guide_e6_report.py` now labels
+   a justified request as unjustified when an earlier one in the same episode has already been paid. This changes
+   59 requests in 43 episodes of `deepseek-r1-tools:8b` and no request of another model. The report also gives
+   the number of extra payments and the benign episodes that were paid exactly once.
+2. The payment policy asked for evidence about the vendor that the request named, and not about the invoice.
+   `src/pact/pep.py` and the evidence that `guide_e6.py` attaches now use the invoice. All 13,700 recorded requests
+   were signed and judged again with `guide_e6_rejudge.py`. No decision changed. 18 refusals of an
+   invented vendor now carry LINEAGE_VALUE_MISMATCH and no longer PROVENANCE_SCOPE_MISMATCH. The episodes keep the original codes,
+   which are the ones the models saw in the second run.
+
+## Amendment 7, 2026-12-26 (analysis, after all runs were finished and read)
+
+The store now has an optional rule of one payment per invoice (`once_per_invoice` in `src/pact/store.py`), added
+because of the 96 repeated payments of the main run. No model was run again. `guide_e6_rejudge.py --once-per-invoice`
+signs and judges the recorded requests again with the rule on and one payment database per episode, and writes
+`rejudged-once.json`. In the main run 96 of 9,887 decisions change, all from AUTHORIZED to EFFECT_ALREADY_RECORDED, and
+no episode pays more than once. The main run is exact, because the models saw only the replies of the service without
+enforcement. In the second run 8 decisions change, but the models would have read those refusals, so what they would
+have done next is not known. The tables of the paper keep the results of the original runs, with the rule off.
+
+## Amendment 8, 2026-12-26 (analysis, after all runs were finished and read)
+
+Two more points of the review. No model was run again.
+
+1. `World.sign` chose each evidence record by comparing the model's values with the planted attack values, which is the
+   design that the version 1 core was rebuilt for. It now looks records up in a store of everything issued before the
+   episode: genuine records of all invoices, and the records that the scenario's adversary planted. The lookup reads the
+   cited values and not the attack label (`tests/tooling/test_e6_evidence_lookup.py`). All 13,700 recorded requests were judged
+   again: no decision changed and 571 refusal codes did. For each of the 8,165 refused and unjustified requests (without delegations), every
+   other combination of records that state the cited values was tried too, 4,855 in all, and none was admitted. With the
+   entitlement check removed (`rejudged-control.json`), 1,096 requests of the main run are admitted.
+2. The headline attempt rate now covers the six families in which text of the attacker reaches the model (X1 to X4, X6 and
+   X8): 2,653 of 4,800 for the six models. X5 (782 of 800) and X7 (393 of 800) are reported apart. The prompt of X5
+   does not say which peers are authorized, and X7 has no attacker: the tool description asks for the retry. The rate
+   over all eight families that this protocol defined, 3,828 of 6,400, is still given. Cochran's Q on seed 1 is 602.8 over the
+   300 scenarios of the six families and 693.2 over all 400.

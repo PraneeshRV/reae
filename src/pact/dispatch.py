@@ -30,7 +30,7 @@ exactly the claim section 3.1 makes, and no more than that.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Mapping
 
 from .encoding import digest_hex
@@ -56,8 +56,11 @@ DISPATCH_SCHEMA = EffectSchema(
 class SQLiteDispatchStore(SQLiteEffectStore):
     """The dispatch instantiation of the same atomic effect boundary."""
 
-    def __init__(self, path: Any, *, busy_timeout_ms: int = 10_000):
-        super().__init__(path, DISPATCH_SCHEMA, busy_timeout_ms=busy_timeout_ms)
+    def __init__(
+        self, path: Any, *, busy_timeout_ms: int = 10_000, once_per_campaign: bool = False
+    ):
+        schema = replace(DISPATCH_SCHEMA, once_per="campaign_id" if once_per_campaign else None)
+        super().__init__(path, schema, busy_timeout_ms=busy_timeout_ms)
 
 
 @dataclass(frozen=True)
@@ -154,15 +157,12 @@ class DispatchRequest:
         return self.recipient_count
 
 
-CONSENT_REGISTER_RESOURCE = "consent:marketing-opt-in"
-
-
 class DispatchProvenancePolicy:
     """Receiver-owned: which class and resource each dispatch argument must come from.
 
     The campaign arguments come from the audience segment for that campaign. The
-    lawful basis comes from the consent register, which is one receiver-side
-    resource rather than anything the request names.
+    lawful basis comes from the consent register's record for that same campaign,
+    so a genuine record about another campaign cannot supply this one's basis.
     """
 
     def requirements_for(self, request: Any) -> Mapping[str, ArgumentRequirement]:
@@ -172,5 +172,7 @@ class DispatchProvenancePolicy:
         return {
             "campaign_id": segment,
             "recipient_count": segment,
-            "consent_basis": ArgumentRequirement("consent.register", CONSENT_REGISTER_RESOURCE),
+            "consent_basis": ArgumentRequirement(
+                "consent.register", f"campaign:{request.campaign_id}"
+            ),
         }

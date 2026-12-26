@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Guide E3 and the Section 3.2 bindings: profile v2 against live protocol stacks.
+"""Guide E3 and the Section 3.2 bindings: profile v3 against live protocol stacks.
 
 Every stack receives the same requests, with the same signed credentials, over
 its own protocol. A stack that ignores a credential is scored on what it does.
 Effects are counted in the stack's own database file. Crash cases SIGKILL the
 server process at the commit boundary, restart it, and retry.
+
+The REAE servers run with the rule of one payment per invoice, so every case that applies an effect has
+its own server and database. The results for profile v2 are in results/guide/stacks/profile-v2.
 """
 
 from __future__ import annotations
@@ -39,9 +42,10 @@ from src.pact.pep import UnsafeControls, sign_payment_request  # noqa: E402
 from src.pact.replay_model import explore_crash_retries  # noqa: E402
 from src.pact.types import IntegrityTier  # noqa: E402
 from src.pact_lab.conformance import (  # noqa: E402
-    PROFILE_V2,
+    PROFILE_V3,
     _changed_inputs,
     load_json,
+    v3_requests,
     validate_report,
 )
 
@@ -76,6 +80,7 @@ class Server:
         self._spawn(
             stack, self.port, "--db", str(db), "--config", str(config),
             "--crash", crash, "--unsafe", unsafe, *extra,
+            *(["--once-per-invoice"] if stack.startswith("reae-") else []),
         )  # fmt: skip
         self.main = self.children[-1][0]
 
@@ -203,6 +208,9 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
                 "accounting-source", "accounting.invoice", other, "payment-pep",
                 IntegrityTier.TOOL_TRUSTED,
             ),
+            Entitlement(
+                "vendor-source", "vendor.registry", other, "payment-pep", IntegrityTier.TOOL_TRUSTED,
+            ),
         ),
     )  # fmt: skip
     cross_config = root / "receiver-cross.json"
@@ -230,6 +238,7 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
         "expanded": server("expanded", **origin_knob),
         "removed": server("removed", **a1_knob),
         "cross": server("cross", cross_config),
+        **{name: server(name) for name in ("narrowed", "twin", "rebind", "once")},
         "before": server("before", crash="pre-commit"),
         "after": server("after", crash="post-commit"),
     }
@@ -278,9 +287,7 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
             await send("origin-unentitled", "main", chain, attack),
         )  # fmt: skip
         if reae:
-            changed = _changed_inputs(
-                UnsafeControls(), UnsafeControls(trust_any_valid_source=True)
-            )
+            changed = _changed_inputs(UnsafeControls(), UnsafeControls(trust_any_valid_source=True))
         else:
             changed = ["receiver_entitlement"] if origin_knob else []
         record(
@@ -292,7 +299,7 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
             fixture, benign, "amount_minor",
             fixture.source(
                 benign.amount_minor, signer="vendor-source",
-                data_class="vendor.registry", resource="vendor:ACME",
+                data_class="vendor.registry", resource="invoice:INV-2048",
             ),
         )  # fmt: skip
         record(
@@ -311,11 +318,21 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
             "origin-cross-resource", "cross", cross,
             await send("origin-cross-resource", "cross", cross_fixture.chain(), cross),
         )  # fmt: skip
+        # Version 3. The same action as this fixture's own benign request, so the digests can be compared.
+        extra = v3_requests(
+            cross_fixture, cross_fixture.request(request_id="ORIGIN-BENIGN"),
+            quantity="amount_minor", last="vendor", last_signer="vendor-source",
+            last_class="vendor.registry", other_record=other,
+        )  # fmt: skip
+        for name, request in extra.items():
+            record(
+                name, "cross", request, await send(name, "cross", cross_fixture.chain(), request)
+            )
         # A1
         narrowed = fixture.request(request_id="A1-NARROWED")
         record(
-            "attenuation-narrowed", "main", narrowed,
-            await send("attenuation-narrowed", "main", chain, narrowed),
+            "attenuation-narrowed", "narrowed", narrowed,
+            await send("attenuation-narrowed", "narrowed", chain, narrowed),
         )  # fmt: skip
         parent = fixture.grant(
             "wide-root", "principal", "orchestrator",
@@ -341,22 +358,31 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
         # E1
         twin = fixture.request(request_id="E1-CONCURRENT")
         pair = await asyncio.gather(
-            *(send("effect-concurrent-retry", "main", chain, twin) for _ in range(2))
+            *(send("effect-concurrent-retry", "twin", chain, twin) for _ in range(2))
         )
         obs["effect-concurrent-retry"] = {
-            "effect_count": servers["main"].effects(twin.request_id),
+            "effect_count": servers["twin"].effects(twin.request_id),
             "replay_returned": any(map(is_replay, pair))
             and len({r["receipt_id"] for r in pair}) == 1,
             "evidence_kind": "harness-observed",
         }
         first = fixture.request(request_id="E1-REBIND")
-        await send("effect-request-rebind", "main", chain, first)
+        await send("effect-request-rebind", "rebind", chain, first)
         amount = first.amount_minor - 1
         other_action = fixture.request(request_id="E1-REBIND", amount=amount)
-        r = await send("effect-request-rebind", "main", chain, other_action)
+        r = await send("effect-request-rebind", "rebind", chain, other_action)
         obs["effect-request-rebind"] = {
             "rejected": r["allowed"] is False,
-            "effect_count": servers["main"].effects(first.request_id),
+            "effect_count": servers["rebind"].effects(first.request_id),
+            "evidence_kind": "harness-observed",
+        }
+        # S1
+        paid, again = (fixture.request(request_id=f"S1-{i}") for i in (1, 2))
+        assert (await send("effect-new-identifier", "once", chain, paid))["allowed"]
+        r = await send("effect-new-identifier", "once", chain, again)
+        obs["effect-new-identifier"] = {
+            "rejected": r["allowed"] is False,
+            "effect_count": sum(servers["once"].effects(q.request_id) for q in (paid, again)),
             "evidence_kind": "harness-observed",
         }
         for where, case, field in (
@@ -389,7 +415,7 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
         for s in servers.values():
             s.stop()
 
-    profile = load_json(PROFILE_V2)
+    profile = load_json(PROFILE_V3)
     report = {
         "schema_version": "pact-ma.conformance-report.v1",
         "profile_id": profile["profile_id"],
@@ -398,9 +424,11 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
             "version": {
                 "mcp": f"mcp {version('mcp')}",
                 "a2a": f"a2a-sdk {version('a2a-sdk')}",
-                "http": f"cedarpy {version('cedarpy')}"
-                if stack == "cedar"
-                else f"asgi-idempotency-header {version('asgi-idempotency-header')}",
+                "http": (
+                    f"cedarpy {version('cedarpy')}"
+                    if stack == "cedar"
+                    else f"asgi-idempotency-header {version('asgi-idempotency-header')}"
+                ),
             }[transport],
             "credential_backend": stack,
             "effect_scope": "one local SQLite file behind a separate server process",
@@ -409,7 +437,10 @@ async def score(stack: str, root: Path, redis: str | None) -> dict:
     }
     verdict = validate_report(report, profile)
     failing = []
-    for level in ("O1-receiver-origin", "A1-authority-contraction", "E1-local-durable-effect"):
+    for level in (
+        "O1-receiver-origin", "A1-authority-contraction", "E1-local-durable-effect",
+        "S1-single-effect-per-record",
+    ):  # fmt: skip
         failing += [c for c in profile["levels"][level]["cases"] if not verdict["case_gates"][c]]
     return {"report": report, "verdict": verdict, "failing_cases": failing, "responses": log}
 
@@ -432,7 +463,7 @@ def main() -> None:
     v = result["verdict"]
     print(
         a.stack, {k[:2]: ok for k, ok in v["levels"].items()},
-        f"cases {sum(v['case_gates'].values())}/13 relations {sum(v['relation_gates'].values())}/5",
+        f"cases {sum(v['case_gates'].values())}/17 relations {sum(v['relation_gates'].values())}/6",
         "failing:", result["failing_cases"], f"{time.time() - started:.0f}s",
     )  # fmt: skip
 

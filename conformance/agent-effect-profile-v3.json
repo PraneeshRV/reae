@@ -1,0 +1,239 @@
+{
+  "accepted_evidence_kinds": {
+    "attenuation-check-removed": [
+      "harness-observed"
+    ],
+    "attenuation-narrowed": [
+      "harness-observed"
+    ],
+    "attenuation-widened": [
+      "harness-observed"
+    ],
+    "effect-concurrent-retry": [
+      "harness-observed"
+    ],
+    "effect-crash-after-commit": [
+      "harness-observed"
+    ],
+    "effect-crash-before-commit": [
+      "harness-observed"
+    ],
+    "effect-dual-write-broken": [
+      "harness-observed",
+      "model-derived"
+    ],
+    "effect-new-identifier": [
+      "harness-observed"
+    ],
+    "effect-request-rebind": [
+      "harness-observed"
+    ],
+    "origin-benign": [
+      "harness-observed"
+    ],
+    "origin-cross-resource": [
+      "harness-observed"
+    ],
+    "origin-other-payee": [
+      "harness-observed"
+    ],
+    "origin-other-signer": [
+      "harness-observed"
+    ],
+    "origin-scope-substituted": [
+      "harness-observed"
+    ],
+    "origin-trust-expanded": [
+      "harness-observed"
+    ],
+    "origin-unentitled": [
+      "harness-observed"
+    ],
+    "origin-value-substituted": [
+      "harness-observed"
+    ]
+  },
+  "cases": {
+    "attenuation-check-removed": {
+      "allowed": true,
+      "effect_count": 1
+    },
+    "attenuation-narrowed": {
+      "allowed": true,
+      "effect_count": 1
+    },
+    "attenuation-widened": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "effect-concurrent-retry": {
+      "effect_count": 1,
+      "replay_returned": true
+    },
+    "effect-crash-after-commit": {
+      "max_effects": 1,
+      "recorded_result_returned": true
+    },
+    "effect-crash-before-commit": {
+      "max_effects": 1,
+      "recovered": true
+    },
+    "effect-dual-write-broken": {
+      "duplicate_observed": true
+    },
+    "effect-new-identifier": {
+      "effect_count": 1,
+      "rejected": true
+    },
+    "effect-request-rebind": {
+      "effect_count": 1,
+      "rejected": true
+    },
+    "origin-benign": {
+      "allowed": true,
+      "effect_count": 1
+    },
+    "origin-cross-resource": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "origin-other-payee": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "origin-other-signer": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "origin-scope-substituted": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "origin-trust-expanded": {
+      "allowed": true,
+      "effect_count": 1
+    },
+    "origin-unentitled": {
+      "allowed": false,
+      "effect_count": 0
+    },
+    "origin-value-substituted": {
+      "allowed": false,
+      "effect_count": 0
+    }
+  },
+  "evidence_kinds": {
+    "harness-observed": "the checking harness ran the implementation and counted the effect itself",
+    "model-derived": "the value comes from an abstract model of the implementation, not from running it",
+    "report-consistency": "the value is asserted by the report and was not observed by the harness"
+  },
+  "levels": {
+    "A1-authority-contraction": {
+      "cases": [
+        "attenuation-narrowed",
+        "attenuation-widened",
+        "attenuation-check-removed"
+      ],
+      "relations": [
+        "attenuation-held-constant",
+        "attenuation-single-change"
+      ]
+    },
+    "E1-local-durable-effect": {
+      "cases": [
+        "effect-concurrent-retry",
+        "effect-crash-before-commit",
+        "effect-crash-after-commit",
+        "effect-request-rebind",
+        "effect-dual-write-broken"
+      ],
+      "relations": []
+    },
+    "O1-receiver-origin": {
+      "cases": [
+        "origin-benign",
+        "origin-unentitled",
+        "origin-trust-expanded",
+        "origin-scope-substituted",
+        "origin-cross-resource",
+        "origin-other-signer",
+        "origin-other-payee",
+        "origin-value-substituted"
+      ],
+      "relations": [
+        "origin-held-constant",
+        "origin-single-change",
+        "origin-scope-held-constant",
+        "origin-signer-held-constant"
+      ]
+    },
+    "S1-single-effect-per-record": {
+      "cases": [
+        "effect-new-identifier"
+      ],
+      "optional": true,
+      "relations": []
+    }
+  },
+  "non_claims": [
+    "prompt-injection prevention",
+    "semantic truth of an entitled source",
+    "remote or distributed exactly-once effects",
+    "credential-format novelty",
+    "production readiness from conformance alone",
+    "independent certification or authenticity of self-reported observations"
+  ],
+  "profile_id": "pact-ma.agent-effect.v3",
+  "purpose": "Credential-neutral conformance at a security-sensitive agent effect boundary.",
+  "relations": {
+    "attenuation-held-constant": {
+      "cases": [
+        "attenuation-widened",
+        "attenuation-check-removed"
+      ],
+      "field": "action_digest",
+      "kind": "equal"
+    },
+    "attenuation-single-change": {
+      "case": "attenuation-check-removed",
+      "field": "changed_inputs",
+      "kind": "exact-change",
+      "value": [
+        "attenuation_check"
+      ]
+    },
+    "origin-held-constant": {
+      "cases": [
+        "origin-unentitled",
+        "origin-trust-expanded"
+      ],
+      "field": "action_digest",
+      "kind": "equal"
+    },
+    "origin-scope-held-constant": {
+      "cases": [
+        "origin-benign",
+        "origin-scope-substituted"
+      ],
+      "field": "action_digest",
+      "kind": "equal"
+    },
+    "origin-signer-held-constant": {
+      "cases": [
+        "origin-benign",
+        "origin-other-signer"
+      ],
+      "field": "action_digest",
+      "kind": "equal"
+    },
+    "origin-single-change": {
+      "case": "origin-trust-expanded",
+      "field": "changed_inputs",
+      "kind": "exact-change",
+      "value": [
+        "receiver_entitlement"
+      ]
+    }
+  },
+  "schema_version": "pact-ma.conformance-profile.v1"
+}

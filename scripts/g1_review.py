@@ -319,6 +319,27 @@ MUTATIONS: tuple[Mutation, ...] = (
         "            if request.audience != self.audience:",
         "            if False:",
     ),
+    Mutation(
+        "M27-payment-vendor-names-its-own-scope",
+        "src/pact/pep.py",
+        "vendor evidence must have been issued for the invoice being paid",
+        '"vendor.registry", f"invoice:{request.invoice_id}"',
+        '"vendor.registry", f"vendor:{request.vendor}"',
+    ),
+    Mutation(
+        "M28-dispatch-shares-one-consent-record",
+        "src/pact/dispatch.py",
+        "lawful-basis evidence must have been issued for the campaign being sent",
+        '"consent.register", f"campaign:{request.campaign_id}"',
+        '"consent.register", "consent:marketing-opt-in"',
+    ),
+    Mutation(
+        "M29-store-forgets-the-single-effect-rule",
+        "src/pact/store.py",
+        "a receiver's rule of one effect per record holds across request identifiers",
+        'f"CREATE UNIQUE INDEX IF NOT EXISTS {self.schema.table}_once "',
+        'f"CREATE INDEX IF NOT EXISTS {self.schema.table}_once "',
+    ),
 )
 
 

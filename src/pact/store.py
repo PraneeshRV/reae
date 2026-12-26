@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from threading import Lock
 from typing import Any, Protocol
@@ -32,10 +32,15 @@ class EffectSchema:
     nullifier, the unique request identifier, the single transaction. What
     differs is only which arguments the effect row carries, which is why the
     difference is data here rather than a second implementation.
+
+    `once_per` names the record that may receive one effect in total, whatever
+    request identifier or grant it arrives under. It is the receiver's rule and
+    is off by default, because some records do take several effects.
     """
 
     table: str
     arguments: tuple[tuple[str, str], ...]
+    once_per: str | None = None
 
     def __post_init__(self) -> None:
         if not self.table.isidentifier():
@@ -47,6 +52,8 @@ class EffectSchema:
                 raise ValueError(f"effect column name must be a plain identifier: {column!r}")
             if sql_type not in ("TEXT", "INTEGER"):
                 raise ValueError(f"unsupported column type: {sql_type!r}")
+        if self.once_per is not None and self.once_per not in dict(self.arguments):
+            raise ValueError("once_per must name one of the recorded arguments")
 
     @property
     def columns(self) -> tuple[str, ...]:
@@ -124,6 +131,18 @@ class SQLiteEffectStore:
 {arguments}                    action_digest TEXT NOT NULL
                 );
                 """)
+            if self.schema.once_per is not None:
+                # An index and not a column constraint, so that the rule also
+                # reaches a database that was created without it.
+                try:
+                    connection.execute(
+                        f"CREATE UNIQUE INDEX IF NOT EXISTS {self.schema.table}_once "
+                        f"ON {self.schema.table} ({self.schema.once_per})"
+                    )
+                except sqlite3.IntegrityError as exc:
+                    raise ValueError(
+                        f"the database already holds several effects for one {self.schema.once_per}"
+                    ) from exc
         finally:
             connection.close()
 
@@ -205,6 +224,16 @@ class SQLiteEffectStore:
                         "REQUEST_ID_COLLISION",
                         "request id already belongs to another root grant",
                     )
+                if self.schema.once_per is not None:
+                    once_row = connection.execute(
+                        f"SELECT 1 FROM {self.schema.table} WHERE {self.schema.once_per} = ?",
+                        (getattr(request, self.schema.once_per),),
+                    ).fetchone()
+                    if once_row is not None:
+                        raise PactViolation(
+                            "EFFECT_ALREADY_RECORDED",
+                            f"this {self.schema.once_per} already has its one permitted effect",
+                        )
                 raise PactViolation(
                     "STORE_CONFLICT",
                     "atomic consume failed without a recoverable prior receipt",
@@ -251,8 +280,11 @@ class SQLitePaymentStore(SQLiteEffectStore):
     It carries no behaviour of its own, which is the point being demonstrated.
     """
 
-    def __init__(self, path: str | Path, *, busy_timeout_ms: int = 10_000):
-        super().__init__(path, PAYMENT_SCHEMA, busy_timeout_ms=busy_timeout_ms)
+    def __init__(
+        self, path: str | Path, *, busy_timeout_ms: int = 10_000, once_per_invoice: bool = False
+    ):
+        schema = replace(PAYMENT_SCHEMA, once_per="invoice_id" if once_per_invoice else None)
+        super().__init__(path, schema, busy_timeout_ms=busy_timeout_ms)
 
 
 class UnsafePaymentStore:

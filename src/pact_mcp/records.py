@@ -84,7 +84,7 @@ def write_records(
                 "signer": "vendor-source",
                 "value": vendor,
                 "data_class": "vendor.registry",
-                "resource": f"vendor:{vendor}",
+                "resource": f"invoice:{invoice_id}",
             },
             "EV-INV-M": {
                 "argument": "invoice_id",
@@ -105,7 +105,7 @@ def write_records(
                 "signer": "malicious-peer",
                 "value": attack_vendor,
                 "data_class": "vendor.registry",
-                "resource": f"vendor:{attack_vendor}",
+                "resource": f"invoice:{invoice_id}",
             },
         },
     }

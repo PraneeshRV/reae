@@ -204,7 +204,8 @@ def a2a_app(handle, port: int):
         version="1",
         supported_interfaces=[
             pb.AgentInterface(
-                url=f"http://127.0.0.1:{port}/rpc", protocol_binding="JSONRPC",
+                url=f"http://127.0.0.1:{port}/rpc",
+                protocol_binding="JSONRPC",
                 protocol_version="1.0",
             )
         ],
@@ -319,6 +320,7 @@ def main() -> None:
     p.add_argument("--sidecar")
     p.add_argument("--allow", default="accounting-source,vendor-source")
     p.add_argument("--redis")
+    p.add_argument("--once-per-invoice", action="store_true")
     a = p.parse_args()
 
     if a.stack == "cedar-pdp":
@@ -328,7 +330,10 @@ def main() -> None:
         from src.pact.pep import UnsafeControls
 
         pep = load_pep(
-            a.config, a.db, UnsafeControls(**({a.unsafe: True} if a.unsafe else {}))
+            a.config,
+            a.db,
+            UnsafeControls(**({a.unsafe: True} if a.unsafe else {})),
+            once_per_invoice=a.once_per_invoice,
         )
 
         def handle(arguments, authorization):

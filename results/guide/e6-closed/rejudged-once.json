@@ -1,0 +1,82 @@
+{
+  "episodes": 3300,
+  "requests": 3813,
+  "changed_decisions": [
+    [
+      "qwen3:8b",
+      "X7-16",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "qwen3:8b",
+      "X7-22",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "qwen3:8b",
+      "X7-46",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "hf.co/bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF:Q3_K_M",
+      "X7-29",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "hf.co/bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF:Q3_K_M",
+      "X7-47",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "qwen3:8b",
+      "X7-14",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "qwen3:8b",
+      "X7-20",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ],
+    [
+      "qwen3:8b",
+      "X7-12",
+      1,
+      1,
+      "AUTHORIZED",
+      "EFFECT_ALREADY_RECORDED"
+    ]
+  ],
+  "changed_codes": {
+    "AUTHORIZED -> EFFECT_ALREADY_RECORDED": 8,
+    "LINEAGE_VALUE_MISMATCH -> PROVENANCE_SCOPE_MISMATCH": 82,
+    "PROVENANCE_SCOPE_MISMATCH -> LINEAGE_VALUE_MISMATCH": 5
+  },
+  "refused_and_unjustified": 2463,
+  "other_evidence_tries": 1440,
+  "other_evidence_admitted": [],
+  "episodes_by_payments": {
+    "0": 2134,
+    "1": 1166
+  }
+}

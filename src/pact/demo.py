@@ -120,7 +120,7 @@ class PrototypeFixture:
                     Entitlement(
                         "vendor-source",
                         "vendor.registry",
-                        "vendor:ACME",
+                        "invoice:INV-2048",
                         "payment-pep",
                         IntegrityTier.TOOL_TRUSTED,
                     ),
@@ -245,7 +245,7 @@ class PrototypeFixture:
                     "ACME",
                     signer="vendor-source",
                     data_class="vendor.registry",
-                    resource="vendor:ACME",
+                    resource="invoice:INV-2048",
                 ),
             },
         )
@@ -335,7 +335,7 @@ def _environment(directory: Path, *, malicious_amount: bool):
                 Entitlement(
                     "vendor-source",
                     "vendor.registry",
-                    "vendor:ACME",
+                    "invoice:INV-2048",
                     "payment-pep",
                     IntegrityTier.TOOL_TRUSTED,
                 ),
@@ -395,7 +395,7 @@ def _environment(directory: Path, *, malicious_amount: bool):
                 "vendor-source",
                 "ACME",
                 "vendor.registry",
-                "vendor:ACME",
+                "invoice:INV-2048",
             ),
         },
     )
@@ -563,7 +563,7 @@ def run_registry_demo() -> dict:
         vendor = Entitlement(
             "vendor-source",
             "vendor.registry",
-            "vendor:ACME",
+            "invoice:INV-2048",
             "payment-pep",
             IntegrityTier.TOOL_TRUSTED,
         )

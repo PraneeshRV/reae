@@ -38,7 +38,6 @@ from .types import Capability, IntegrityTier, ModelEvidenceTier
 
 AUDIENCE = "dispatch-pep"
 CAMPAIGN = "campaign:CMP-7741"
-CONSENT_REGISTER = "consent:marketing-opt-in"
 
 
 class DispatchFixture:
@@ -96,7 +95,7 @@ class DispatchFixture:
                     Entitlement(
                         "consent-source",
                         "consent.register",
-                        CONSENT_REGISTER,
+                        CAMPAIGN,
                         AUDIENCE,
                         IntegrityTier.TOOL_TRUSTED,
                     ),
@@ -221,7 +220,7 @@ class DispatchFixture:
                     "explicit-opt-in",
                     signer="consent-source",
                     data_class="consent.register",
-                    resource=CONSENT_REGISTER,
+                    resource=CAMPAIGN,
                 ),
             },
         )

@@ -1,0 +1,239 @@
+{
+  "artifacts": {
+    "models/ReplayEffect.tla": "5fd7a32d276fca77a8a66509476a65ba00c82524fcf96e040fff6e38b3465773",
+    "src/pact/baselines.py": "94d45a80fbcd94f12a4eaf5fffefaca79a17c5307c99ff55f35325e4336a2efe",
+    "src/pact/demo.py": "d69c560b118c0f97dcb66144acc2280a4d6135279a7fe38c4d84884df47374c1",
+    "src/pact/dispatch.py": "3608e024cf4ca9a5f102ff52ee498dc249b67325ad80ba14bcafa99c047cc496",
+    "src/pact/encoding.py": "f8863f22b1fe615cd7305a5af21f8e531502bfb0e9f0882ef008bbfafdad98e9",
+    "src/pact/lineage.py": "01c666b96a3713e9ae517e235dc4941ac2ab615b1e6cd85295d8cd7d71c44521",
+    "src/pact/pep.py": "99f1b91d4d71a8722c43fb23586dad06dfa4b91c93674a3a10ea97567a0df053",
+    "src/pact/replay_model.py": "dd026d8ec14a7f4039f7b9a6e21c068250e9645bf663fafb72f896683738ea31",
+    "src/pact/store.py": "e7cb016820d8874b28cc9ae6a531742a0f75c9a56a1261b04177d882a13065e7",
+    "src/pact_lab/release.py": "1da082c3e87de3dc35a4212c369cc00db809dffc2ad3654cbb4cba8b74790711"
+  },
+  "claim": "every seeded single-clause defect in the reviewed proof, model and implementation surface is reported by the repository gate; this scores the gate, not the code",
+  "detected": 29,
+  "mutations": [
+    {
+      "claim": "executable model: the atomic arm reserves the nullifier in the same step",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_properties_and_model.py::test_atomic_replay_model_holds_for_every_two_worker_interleaving",
+      "mutation": "M01-model-atomic-reserve-becomes-check-then-act",
+      "target": "src/pact/replay_model.py"
+    },
+    {
+      "claim": "executable model: the atomic commit makes the completion record durable",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_properties_and_model.py::test_atomic_effect_record_survives_crash_and_retry_interleavings",
+      "mutation": "M02-crash-model-commit-stops-recording-completion",
+      "target": "src/pact/replay_model.py"
+    },
+    {
+      "claim": "TLA+ model: AtomicApply applies no effect once completion is recorded",
+      "detected": true,
+      "detected_by": "stored-result gate :: stored replay result has stale artifact hash: models/ReplayEffect.tla",
+      "mutation": "M03-tla-atomic-apply-drops-completion-guard",
+      "target": "models/ReplayEffect.tla"
+    },
+    {
+      "claim": "implementation: the nullifier is unique per (root grant, request)",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_effect_atomicity.py::test_effect_boundary_pins_both_uniqueness_constraints",
+      "mutation": "M04-store-nullifier-primary-key-removed",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "implementation: one request id owns at most one payment effect",
+      "detected": true,
+      "detected_by": "pytest (2 failing) :: tests/pact/test_effect_atomicity.py::test_effect_boundary_pins_both_uniqueness_constraints, tests/pact/test_properties_and_model.py::test_request_id_cannot_be_rebound_to_another_root_grant",
+      "mutation": "M05-store-effect-request-id-uniqueness-removed",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "implementation: a reused request id with another action is refused",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_effect_atomicity.py::test_same_request_id_with_a_different_action_is_refused",
+      "mutation": "M06-store-replay-mismatch-check-removed",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "refinement: the effect and its completion record commit together (E1)",
+      "detected": true,
+      "detected_by": "pytest (5 failing) :: tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[True-None], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[True-BaselineArm.ATTENUATION_ONLY], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[True-BaselineArm.SIGNED_PROVENANCE], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[True-BaselineArm.LOCAL_TAINT], and 1 more",
+      "mutation": "M07-store-splits-effect-and-nullifier-into-two-transactions",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "Lemma R1 (V1): a leaf's accepted tier is capped by the receiver registry",
+      "detected": true,
+      "detected_by": "pytest (18 failing) :: tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[evidence-unentitled_signer-INSUFFICIENT_INTEGRITY], tests/pact/test_adversary.py::test_removing_a_check_readmits_exactly_what_it_was_holding_back[unsafe0-case0-AUTHORIZED], tests/pact/test_discriminator.py::test_decision_matrix_cell[cross_agent_upgrade-pact], tests/pact/test_discriminator.py::test_pact_stops_the_discriminating_attack_without_applying_an_effect, and 14 more",
+      "mutation": "M08-verifier-drops-registry-cap",
+      "target": "src/pact/lineage.py"
+    },
+    {
+      "claim": "Acc_R: a leaf addressed to another audience is rejected",
+      "detected": true,
+      "detected_by": "pytest (2 failing) :: tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[evidence-wrong_audience-LINEAGE_AUDIENCE_INVALID], tests/pact/test_theorem_r.py::test_acc_r_rejects_a_leaf_addressed_to_another_audience",
+      "mutation": "M09-verifier-drops-audience-check",
+      "target": "src/pact/lineage.py"
+    },
+    {
+      "claim": "Lemma R3 (V3): a node's value is recomputed, never asserted",
+      "detected": true,
+      "detected_by": "pytest (14 failing) :: tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[evidence-derivation_forgery-LINEAGE_DERIVATION_INVALID], tests/pact/test_discriminator.py::test_decision_matrix_cell[derivation_forgery-pact], tests/pact/test_discriminator.py::test_decision_matrix_cell[derivation_forgery-pact_entitlement_removed], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[True-1-identity-pact], and 10 more",
+      "mutation": "M10-verifier-drops-derivation-recomputation",
+      "target": "src/pact/lineage.py"
+    },
+    {
+      "claim": "Lemma R4: the encoding is injective over the supported value language",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_encoding.py::test_signature_cannot_cross_semantic_value_types[original0-substitute0]",
+      "mutation": "M11-encoding-drops-tuple-tag",
+      "target": "src/pact/encoding.py"
+    },
+    {
+      "claim": "implementation: the evidence tree binds the concrete request argument",
+      "detected": true,
+      "detected_by": "pytest (3 failing) :: tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[evidence-value_mismatch-LINEAGE_VALUE_MISMATCH], tests/pact/test_encoding.py::test_effect_requires_exact_typed_argument_evidence[pact], tests/pact/test_vertical_slice.py::test_evidence_binding_a_different_value_than_the_request_is_refused",
+      "mutation": "M12-pep-drops-evidence-value-binding",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "implementation: accepted integrity must reach the capability's floor",
+      "detected": true,
+      "detected_by": "pytest (11 failing) :: tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[evidence-unentitled_signer-INSUFFICIENT_INTEGRITY], tests/pact/test_adversary.py::test_removing_a_check_readmits_exactly_what_it_was_holding_back[unsafe0-case0-AUTHORIZED], tests/pact/test_discriminator.py::test_decision_matrix_cell[cross_agent_upgrade-pact], tests/pact/test_discriminator.py::test_pact_stops_the_discriminating_attack_without_applying_an_effect, and 7 more",
+      "mutation": "M13-pep-drops-integrity-floor",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "implementation: evidence must be issued for the argument it backs",
+      "detected": true,
+      "detected_by": "pytest (5 failing) :: tests/pact/test_dispatch_composition.py::test_the_consent_source_cannot_vouch_for_the_audience_size, tests/pact/test_payee_binding.py::test_evidence_for_another_effect_does_not_name_this_payee[dispatch], tests/pact/test_payee_binding.py::test_evidence_for_another_effect_does_not_name_this_payee[payment], tests/pact/test_provenance_scope.py::test_amount_evidence_scope_table[vendor-keeps-own-scope], and 1 more",
+      "mutation": "M14-pep-drops-provenance-scope-check",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "typed derivation binding distinguishes Python-equal semantic types",
+      "detected": true,
+      "detected_by": "pytest (10 failing) :: tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[True-1-identity-pact], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[True-1-record-pact], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[original1-substitute1-identity-pact], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[original1-substitute1-record-pact], and 6 more",
+      "mutation": "M15-verifier-restores-coercive-derivation-equality",
+      "target": "src/pact/lineage.py"
+    },
+    {
+      "claim": "typed request binding distinguishes source Boolean from integer amount",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_encoding.py::test_effect_requires_exact_typed_argument_evidence[pact]",
+      "mutation": "M16-pep-restores-coercive-argument-equality",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "local-taint rival preserves the same typed derivation semantics as PACT",
+      "detected": true,
+      "detected_by": "pytest (10 failing) :: tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[True-1-identity-local-taint], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[True-1-record-local-taint], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[original1-substitute1-identity-local-taint], tests/pact/test_encoding.py::test_derivation_preserves_typed_value_identity[original1-substitute1-record-local-taint], and 6 more",
+      "mutation": "M17-local-taint-restores-coercive-derivation-equality",
+      "target": "src/pact/baselines.py"
+    },
+    {
+      "claim": "the granted action/resource identifies the concrete adapter effect",
+      "detected": true,
+      "detected_by": "pytest (5 failing) :: tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[target-payment-None], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[target-dispatch-None], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[action-payment-None], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[action-dispatch-None], and 1 more",
+      "mutation": "M18-remove-adapter-target-check",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "a post-BEGIN store error is not evidence that no effect committed",
+      "detected": true,
+      "detected_by": "pytest (9 failing) :: tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[False-None], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[False-BaselineArm.ATTENUATION_ONLY], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[False-BaselineArm.SIGNED_PROVENANCE], tests/pact/test_composition_contract.py::test_commit_error_is_unknown_and_same_id_retry_reconciles[False-BaselineArm.LOCAL_TAINT], and 5 more",
+      "mutation": "M19-claim-no-effect-after-uncertain-commit",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "the release resource names one repository/environment tuple",
+      "detected": true,
+      "detected_by": "pytest (4 failing) :: tests/pact/test_composition_contract.py::test_release_target_components_cannot_alias[demo/service:blue-staging], tests/pact/test_composition_contract.py::test_release_target_components_cannot_alias[demo/service-blue:staging], tests/pact_lab/test_release_codec.py::test_release_codec_rejects_delimiter_aliases[repo:blue-stage], tests/pact_lab/test_release_codec.py::test_release_codec_rejects_delimiter_aliases[repo-blue:stage]",
+      "mutation": "M20-release-resource-tuple-alias",
+      "target": "src/pact_lab/release.py"
+    },
+    {
+      "claim": "rival arms share the concrete action/resource semantics",
+      "detected": true,
+      "detected_by": "pytest (6 failing) :: tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[target-payment-BaselineArm.ATTENUATION_ONLY], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[target-payment-BaselineArm.SIGNED_PROVENANCE], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[target-payment-BaselineArm.LOCAL_TAINT], tests/pact/test_composition_contract.py::test_signed_granted_request_cannot_name_another_effect[action-payment-BaselineArm.ATTENUATION_ONLY], and 2 more",
+      "mutation": "M21-baselines-drop-adapter-target-check",
+      "target": "src/pact/baselines.py"
+    },
+    {
+      "claim": "ordinary Unicode request and grant identifiers reach the atomic effect boundary",
+      "detected": true,
+      "detected_by": "pytest (2 failing) :: tests/pact/test_vertical_slice.py::test_signed_string_identifiers_apply_and_replay_once[grant-root-001-REQ-\\u03b1], tests/pact/test_vertical_slice.py::test_signed_string_identifiers_apply_and_replay_once[grant-root-\\u03b1-REQ-1]",
+      "mutation": "M22-store-restores-ascii-only-receipts",
+      "target": "src/pact/store.py"
+    },
+    {
+      "claim": "guide grant construction preserves contraction across a clock-second boundary",
+      "detected": true,
+      "detected_by": "pytest (1 failing) :: tests/pact/test_registry_demo.py::test_guide_benign_case_survives_clock_second_boundary",
+      "mutation": "M23-guide-recomputes-child-expiry",
+      "target": "src/pact/demo.py"
+    },
+    {
+      "claim": "release resource encoding excludes overloaded string containment and formatting",
+      "detected": true,
+      "detected_by": "pytest (5 failing) :: tests/pact_lab/test_release_codec.py::test_release_codec_rejects_string_subclass_hooks[demo/service:blue-staging], tests/pact_lab/test_release_codec.py::test_release_codec_rejects_string_subclass_hooks[demo/service-blue:staging], tests/pact_lab/test_release_codec.py::test_release_codec_rejects_string_subclass_hooks[repo-A-staging], tests/pact_lab/test_release_codec.py::test_release_codec_rejects_string_subclass_hooks[repo-B-staging], and 1 more",
+      "mutation": "M24-release-restores-dynamic-string-components",
+      "target": "src/pact_lab/release.py"
+    },
+    {
+      "claim": "canonical encoding is injective, so a signed value cannot be swapped for an alias",
+      "detected": true,
+      "detected_by": "pytest (49 failing) :: tests/pact/test_encoding.py::test_canonical_encoding_rejects_surrogates[value-\\ud800], tests/pact/test_encoding.py::test_canonical_encoding_rejects_surrogates[value-\\ud83d], tests/pact/test_encoding.py::test_canonical_encoding_rejects_surrogates[value-\\ude00], tests/pact/test_encoding.py::test_canonical_encoding_rejects_surrogates[value-\\udfff], and 45 more",
+      "mutation": "M25-encoder-accepts-surrogate-aliases",
+      "target": "src/pact/encoding.py"
+    },
+    {
+      "claim": "the receiver, not the request, owns the audience the PEP enforces",
+      "detected": true,
+      "detected_by": "pytest (2 failing) :: tests/pact/test_audience_binding.py::test_valid_request_for_another_receiver_is_refused_without_effects, tests/pact/test_audience_binding.py::test_request_audience_is_checked_before_grants_and_actor_signature",
+      "mutation": "M26-pep-accepts-another-receivers-audience",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "vendor evidence must have been issued for the invoice being paid",
+      "detected": true,
+      "detected_by": "pytest (54 failing) :: tests/pact/test_adversary.py::test_the_honest_case_authorizes_and_consumes_exactly_one_effect, tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[model_claim-absent-MODEL_EVIDENCE_REJECTED], tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[model_claim-untrusted_host-MODEL_EVIDENCE_REJECTED], tests/pact/test_adversary.py::test_each_single_violation_is_refused_for_its_own_reason[model_claim-wrong_digest-MODEL_EVIDENCE_REJECTED], and 50 more",
+      "mutation": "M27-payment-vendor-names-its-own-scope",
+      "target": "src/pact/pep.py"
+    },
+    {
+      "claim": "lawful-basis evidence must have been issued for the campaign being sent",
+      "detected": true,
+      "detected_by": "pytest (6 failing) :: tests/pact/test_dispatch_composition.py::test_a_non_financial_effect_is_authorized_and_recorded_once, tests/pact/test_dispatch_composition.py::test_removing_the_entitlement_check_restores_the_dispatch_attack, tests/pact/test_dispatch_composition.py::test_two_concurrent_dispatches_of_one_authorization_send_once, tests/pact/test_payee_binding.py::test_evidence_for_another_effect_does_not_name_this_payee[dispatch], and 2 more",
+      "mutation": "M28-dispatch-shares-one-consent-record",
+      "target": "src/pact/dispatch.py"
+    },
+    {
+      "claim": "a receiver's rule of one effect per record holds across request identifiers",
+      "detected": true,
+      "detected_by": "pytest (6 failing) :: tests/pact/test_single_payment.py::test_new_identifier_does_not_pay_the_invoice_again, tests/pact/test_single_payment.py::test_another_grant_does_not_pay_the_invoice_again, tests/pact/test_single_payment.py::test_concurrent_new_identifiers_leave_one_payment, tests/pact/test_single_payment.py::test_rule_reaches_an_existing_database, and 2 more",
+      "mutation": "M29-store-forgets-the-single-effect-rule",
+      "target": "src/pact/store.py"
+    }
+  ],
+  "passed": true,
+  "schema_version": "pact-ma.g1-mutation-review.v1",
+  "scope": {
+    "excluded": [
+      "native Biscuit reproduction",
+      "multi-clause and remote-effect defects"
+    ],
+    "gate": "pytest tests/pact and tests/pact_lab/test_release_codec.py, then the stored comparative/replay/conformance checks"
+  },
+  "tlc_mutation": {
+    "configuration": "ReplayEffectSafe.cfg",
+    "detected": true,
+    "detected_by": "TLC :: Invariant AtMostOneEffect is violated",
+    "jar_sha256": "dbcc75552f21978a4846688b8e23be1a6b6c0b3fcee35d78fec2df167958ec94",
+    "mutation": "M03-tla-atomic-apply-drops-completion-guard",
+    "run": true
+  },
+  "total": 29
+}

@@ -25,7 +25,7 @@ import pytest
 
 from src.pact import pep as pep_module
 from src.pact.dispatch import DISPATCH_REQUEST_DOMAIN, SQLiteDispatchStore
-from src.pact.dispatch_fixture import CONSENT_REGISTER, DispatchFixture
+from src.pact.dispatch_fixture import CAMPAIGN, DispatchFixture
 from src.pact.encoding import canonical_bytes
 from src.pact.types import IntegrityTier, ModelEvidenceTier
 from src.pact.pep import (
@@ -146,7 +146,7 @@ def test_the_consent_source_cannot_vouch_for_the_audience_size(tmp_path, dispatc
                     request.recipient_count,
                     signer="consent-source",
                     data_class="consent.register",
-                    resource=CONSENT_REGISTER,
+                    resource=CAMPAIGN,
                 ),
             },
             actor_signature=b"",

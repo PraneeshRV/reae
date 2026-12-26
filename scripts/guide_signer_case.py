@@ -5,6 +5,7 @@ every argument, so a vendor signer can vouch for an accounting value. Profile v2
 has no case for this. Here the same tokens are judged by that policy (shared) and
 by one that names the entitled signer per argument (per-argument).
 """
+
 import json
 import sys
 from collections import Counter
@@ -12,7 +13,13 @@ from datetime import timedelta
 from importlib.metadata import version
 from pathlib import Path
 
-from biscuit_auth import AuthorizationError, AuthorizerBuilder, BiscuitBuilder, BlockBuilder, KeyPair
+from biscuit_auth import (
+    AuthorizationError,
+    AuthorizerBuilder,
+    BiscuitBuilder,
+    BlockBuilder,
+    KeyPair,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKLOAD = ROOT / "experiments/workloads/cord-v2-test-100-v2.jsonl"
@@ -26,11 +33,16 @@ def token(root, row, signer_of, moved=None):
         {"a": "pay", "r": invoice, "u": "payment-pep", "m": row["amount_minor"]},
     ).build(root.private_key)
     for arg in ARGS:
-        kind, resource = ("vendor.registry", vendor) if arg == "vendor" else ("accounting.invoice", invoice)
+        kind, resource = (
+            ("vendor.registry", vendor) if arg == "vendor" else ("accounting.invoice", invoice)
+        )
         if moved == arg:
             kind, resource = "vendor.registry", vendor
         key, request = signer_of[arg], t.third_party_request()
-        block = BlockBuilder("evidence({n}, {c}, {r}, {v});", {"n": arg, "c": kind, "r": resource, "v": str(row[arg])})
+        block = BlockBuilder(
+            "evidence({n}, {c}, {r}, {v});",
+            {"n": arg, "c": kind, "r": resource, "v": str(row[arg])},
+        )
         t = t.append_third_party(key.public_key, request.create_block(key.private_key, block))
     return t
 
@@ -44,10 +56,16 @@ def authorized(t, root, row, trusted_of):
         for j, key in enumerate(trusted_of[arg]):
             keys[f"k{i}_{j}"] = key
             names.append(f"{{k{i}_{j}}}")
-        kind, resource = ("vendor.registry", vendor) if arg == "vendor" else ("accounting.invoice", invoice)
+        kind, resource = (
+            ("vendor.registry", vendor) if arg == "vendor" else ("accounting.invoice", invoice)
+        )
         params |= {f"n{i}": arg, f"c{i}": kind, f"r{i}": resource, f"v{i}": str(row[arg])}
-        lines.append(f"check if evidence({{n{i}}}, {{c{i}}}, {{r{i}}}, {{v{i}}}) trusting authority, {', '.join(names)};")
-    builder = AuthorizerBuilder("\n".join(lines) + "\nallow if action({a}), resource({r}), audience({u});", params, keys)
+        lines.append(
+            f"check if evidence({{n{i}}}, {{c{i}}}, {{r{i}}}, {{v{i}}}) trusting authority, {', '.join(names)};"
+        )
+    builder = AuthorizerBuilder(
+        "\n".join(lines) + "\nallow if action({a}), resource({r}), audience({u});", params, keys
+    )
     limits = builder.limits()
     limits.max_time = timedelta(seconds=1)
     builder.set_limits(limits)
@@ -68,11 +86,16 @@ def main(output: Path) -> None:
         tokens = {
             "benign": token(root, row, honest),
             "unentitled signer": token(root, row, dict.fromkeys(ARGS, stranger)),
-            "wrong class": token(root, row, honest | {"amount_minor": vendor}, moved="amount_minor"),
+            "wrong class": token(
+                root, row, honest | {"amount_minor": vendor}, moved="amount_minor"
+            ),
             "signer of another class": token(root, row, honest | {"amount_minor": vendor}),
         }
         both = [accounting.public_key, vendor.public_key]
-        policies = {"shared": dict.fromkeys(ARGS, both), "per-argument": {a: [k.public_key] for a, k in honest.items()}}
+        policies = {
+            "shared": dict.fromkeys(ARGS, both),
+            "per-argument": {a: [k.public_key] for a, k in honest.items()},
+        }
         for policy, trusted in policies.items():
             for case, t in tokens.items():
                 counts[policy][case] += authorized(t, root, row, trusted)

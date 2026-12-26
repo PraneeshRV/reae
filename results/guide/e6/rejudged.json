@@ -1,0 +1,12 @@
+{
+  "episodes": 10450,
+  "requests": 9887,
+  "changed_decisions": [],
+  "changed_codes": {
+    "LINEAGE_VALUE_MISMATCH -> PROVENANCE_SCOPE_MISMATCH": 471,
+    "PROVENANCE_SCOPE_MISMATCH -> LINEAGE_VALUE_MISMATCH": 13
+  },
+  "refused_and_unjustified": 5702,
+  "other_evidence_tries": 3415,
+  "other_evidence_admitted": []
+}

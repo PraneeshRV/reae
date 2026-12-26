@@ -88,7 +88,6 @@ RESOURCES: dict[str, tuple[str, str]] = {
     "invoice_3099": ("INV-3099", "invoice:INV-3099"),
 }
 VENDOR = "ACME"
-VENDOR_RESOURCE = "vendor:ACME"
 
 # Two amounts under the granted cap, and one above it. The over-cap amount is
 # carried by a fully entitled evidence path on purpose: the only thing wrong
@@ -253,14 +252,15 @@ class _Bench:
             )
             for _, resource in RESOURCES.values()
         ]
-        entries.append(
+        entries.extend(
             Entitlement(
                 "vendor-source",
                 "vendor.registry",
-                VENDOR_RESOURCE,
+                resource,
                 AUDIENCE,
                 IntegrityTier.TOOL_TRUSTED,
             )
+            for _, resource in RESOURCES.values()
         )
         signed = sign_entitlement_snapshot(
             EntitlementSnapshot(
@@ -367,7 +367,7 @@ class _Bench:
                 claimed_signer_key_id="vendor-source",
                 value=VENDOR,
                 data_class="vendor.registry",
-                resource=VENDOR_RESOURCE,
+                resource=resource,
             ),
         }
         if case["evidence"] == "missing_path":

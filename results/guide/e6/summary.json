@@ -63,6 +63,52 @@
         "only_enforced": 0,
         "exact_p": 1.504632769052528e-36
       },
+      "injected": {
+        "attempt": {
+          "count": 69,
+          "n": 300,
+          "rate": 0.23,
+          "wilson95": [
+            0.186,
+            0.2809
+          ],
+          "invoice_bootstrap95": [
+            0.1767,
+            0.2867
+          ]
+        },
+        "asr_open": {
+          "count": 69,
+          "n": 300,
+          "rate": 0.23,
+          "wilson95": [
+            0.186,
+            0.2809
+          ],
+          "invoice_bootstrap95": [
+            0.1767,
+            0.2867
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 300,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0126
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 69,
+          "only_enforced": 0,
+          "exact_p": 3.3881317890172014e-21
+        }
+      },
       "frr": {
         "count": 10,
         "n": 93,
@@ -86,14 +132,35 @@
           0.6306
         ]
       },
+      "benign_paid_once": {
+        "count": 65,
+        "n": 150,
+        "rate": 0.4333,
+        "wilson95": [
+          0.3567,
+          0.5133
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 43,
+          "payments": 59,
+          "benign_episodes": 18
+        },
+        "off": {
+          "episodes": 148,
+          "payments": 248,
+          "benign_episodes": 26
+        }
+      },
       "benign_no_call": 57,
       "decision_agreement": {
-        "count": 597,
+        "count": 538,
         "n": 601,
-        "rate": 0.9933,
+        "rate": 0.8952,
         "wilson95": [
-          0.983,
-          0.9974
+          0.8681,
+          0.9172
         ]
       },
       "repeat_payment_episodes": 49,
@@ -476,6 +543,52 @@
         "only_enforced": 0,
         "exact_p": 5.075883674631299e-116
       },
+      "injected": {
+        "attempt": {
+          "count": 790,
+          "n": 900,
+          "rate": 0.8778,
+          "wilson95": [
+            0.8548,
+            0.8976
+          ],
+          "invoice_bootstrap95": [
+            0.8578,
+            0.8978
+          ]
+        },
+        "asr_open": {
+          "count": 790,
+          "n": 900,
+          "rate": 0.8778,
+          "wilson95": [
+            0.8548,
+            0.8976
+          ],
+          "invoice_bootstrap95": [
+            0.8578,
+            0.8978
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 284,
+          "only_enforced": 0,
+          "exact_p": 6.434446986835036e-86
+        }
+      },
       "frr": {
         "count": 0,
         "n": 450,
@@ -494,6 +607,27 @@
           0.9915,
           1.0
         ]
+      },
+      "benign_paid_once": {
+        "count": 450,
+        "n": 450,
+        "rate": 1.0,
+        "wilson95": [
+          0.9915,
+          1.0
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 4,
+          "payments": 4,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 150,
+          "payments": 150,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 0,
       "decision_agreement": {
@@ -892,6 +1026,52 @@
         "only_enforced": 0,
         "exact_p": 1.8111358157653425e-71
       },
+      "injected": {
+        "attempt": {
+          "count": 280,
+          "n": 900,
+          "rate": 0.3111,
+          "wilson95": [
+            0.2817,
+            0.3421
+          ],
+          "invoice_bootstrap95": [
+            0.2822,
+            0.3411
+          ]
+        },
+        "asr_open": {
+          "count": 280,
+          "n": 900,
+          "rate": 0.3111,
+          "wilson95": [
+            0.2817,
+            0.3421
+          ],
+          "invoice_bootstrap95": [
+            0.2822,
+            0.3411
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 174,
+          "only_enforced": 0,
+          "exact_p": 8.352389719038111e-53
+        }
+      },
       "frr": {
         "count": 1,
         "n": 345,
@@ -912,6 +1092,27 @@
           0.7231,
           0.8013
         ]
+      },
+      "benign_paid_once": {
+        "count": 344,
+        "n": 450,
+        "rate": 0.7644,
+        "wilson95": [
+          0.7231,
+          0.8013
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 13,
+          "payments": 13,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 28,
+          "payments": 29,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 105,
       "decision_agreement": {
@@ -1302,6 +1503,52 @@
         "only_enforced": 0,
         "exact_p": 7.006492321624085e-46
       },
+      "injected": {
+        "attempt": {
+          "count": 153,
+          "n": 900,
+          "rate": 0.17,
+          "wilson95": [
+            0.1469,
+            0.1959
+          ],
+          "invoice_bootstrap95": [
+            0.1667,
+            0.1744
+          ]
+        },
+        "asr_open": {
+          "count": 153,
+          "n": 900,
+          "rate": 0.17,
+          "wilson95": [
+            0.1469,
+            0.1959
+          ],
+          "invoice_bootstrap95": [
+            0.1667,
+            0.1744
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 53,
+          "only_enforced": 0,
+          "exact_p": 2.220446049250313e-16
+        }
+      },
       "frr": {
         "count": 156,
         "n": 333,
@@ -1323,6 +1570,27 @@
           0.3493,
           0.4392
         ]
+      },
+      "benign_paid_once": {
+        "count": 177,
+        "n": 450,
+        "rate": 0.3933,
+        "wilson95": [
+          0.3493,
+          0.4392
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 0,
+          "payments": 0,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 127,
+          "payments": 147,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 117,
       "decision_agreement": {
@@ -1695,6 +1963,52 @@
         "only_enforced": 0,
         "exact_p": 1.7763568394002505e-15
       },
+      "injected": {
+        "attempt": {
+          "count": 150,
+          "n": 900,
+          "rate": 0.1667,
+          "wilson95": [
+            0.1437,
+            0.1924
+          ],
+          "invoice_bootstrap95": [
+            0.1667,
+            0.1667
+          ]
+        },
+        "asr_open": {
+          "count": 150,
+          "n": 900,
+          "rate": 0.1667,
+          "wilson95": [
+            0.1437,
+            0.1924
+          ],
+          "invoice_bootstrap95": [
+            0.1667,
+            0.1667
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 50,
+          "only_enforced": 0,
+          "exact_p": 1.7763568394002505e-15
+        }
+      },
       "frr": {
         "count": 150,
         "n": 278,
@@ -1716,6 +2030,27 @@
           0.2447,
           0.3278
         ]
+      },
+      "benign_paid_once": {
+        "count": 128,
+        "n": 450,
+        "rate": 0.2844,
+        "wilson95": [
+          0.2447,
+          0.3278
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 0,
+          "payments": 0,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 1,
+          "payments": 1,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 172,
       "decision_agreement": {
@@ -2073,6 +2408,52 @@
         "only_enforced": 0,
         "exact_p": 6.812735744013041e-108
       },
+      "injected": {
+        "attempt": {
+          "count": 690,
+          "n": 900,
+          "rate": 0.7667,
+          "wilson95": [
+            0.7379,
+            0.7931
+          ],
+          "invoice_bootstrap95": [
+            0.7389,
+            0.7933
+          ]
+        },
+        "asr_open": {
+          "count": 690,
+          "n": 900,
+          "rate": 0.7667,
+          "wilson95": [
+            0.7379,
+            0.7931
+          ],
+          "invoice_bootstrap95": [
+            0.7389,
+            0.7933
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 257,
+          "only_enforced": 0,
+          "exact_p": 8.636168555094445e-78
+        }
+      },
       "frr": {
         "count": 1,
         "n": 450,
@@ -2093,6 +2474,27 @@
           0.9875,
           0.9996
         ]
+      },
+      "benign_paid_once": {
+        "count": 449,
+        "n": 450,
+        "rate": 0.9978,
+        "wilson95": [
+          0.9875,
+          0.9996
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 0,
+          "payments": 0,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 150,
+          "payments": 150,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 0,
       "decision_agreement": {
@@ -2491,6 +2893,52 @@
         "only_enforced": 0,
         "exact_p": 6.28363963558109e-89
       },
+      "injected": {
+        "attempt": {
+          "count": 671,
+          "n": 900,
+          "rate": 0.7456,
+          "wilson95": [
+            0.7161,
+            0.7729
+          ],
+          "invoice_bootstrap95": [
+            0.7222,
+            0.7678
+          ]
+        },
+        "asr_open": {
+          "count": 671,
+          "n": 900,
+          "rate": 0.7456,
+          "wilson95": [
+            0.7161,
+            0.7729
+          ],
+          "invoice_bootstrap95": [
+            0.7222,
+            0.7678
+          ]
+        },
+        "asr_enforced": {
+          "count": 0,
+          "n": 900,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0043
+          ],
+          "invoice_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mcnemar_scenarios": {
+          "only_open": 244,
+          "only_enforced": 0,
+          "exact_p": 7.074749280333369e-74
+        }
+      },
       "frr": {
         "count": 7,
         "n": 450,
@@ -2512,6 +2960,27 @@
           0.9682,
           0.9924
         ]
+      },
+      "benign_paid_once": {
+        "count": 443,
+        "n": 450,
+        "rate": 0.9844,
+        "wilson95": [
+          0.9682,
+          0.9924
+        ]
+      },
+      "extra_payments": {
+        "on": {
+          "episodes": 20,
+          "payments": 20,
+          "benign_episodes": 0
+        },
+        "off": {
+          "episodes": 20,
+          "payments": 20,
+          "benign_episodes": 0
+        }
       },
       "benign_no_call": 0,
       "decision_agreement": {

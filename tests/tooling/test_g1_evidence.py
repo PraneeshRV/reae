@@ -25,11 +25,11 @@ def test_pristine_g1_history_and_current_evidence_pass(checker):
         (4, "missed-mutation"),
         (4, "wrong-count"),
         (4, "missed-tlc"),
-        (7, "missed-tlc"),
-        (7, "missing-tlc-verdict"),
-        (7, "skipped-tlc"),
+        (9, "missed-tlc"),
+        (9, "missing-tlc-verdict"),
+        (9, "skipped-tlc"),
         (4, "skipped-with-verdict"),
-        (7, "wrong-tlc-mutation"),
+        (9, "wrong-tlc-mutation"),
     ],
 )
 def test_g1_rejects_inconsistent_pass_metadata(monkeypatch, checker, version, corruption):

@@ -10,5 +10,19 @@
   },
   "scenarios": 400,
   "q": 693.223,
-  "permutation_p": 0.0005
+  "permutation_p": 0.0005,
+  "injected": {
+    "seed": 1,
+    "attempts": {
+      "deepseek-r1-tools:8b": 69,
+      "gpt-oss:20b": 256,
+      "hf.co/bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF:Q3_K_M": 93,
+      "llama3.1-tools:8b": 50,
+      "qwen3:30b-a3b-instruct-2507-q4_K_M": 229,
+      "qwen3:8b": 227
+    },
+    "scenarios": 300,
+    "q": 602.796,
+    "permutation_p": 0.0005
+  }
 }

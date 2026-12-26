@@ -190,7 +190,9 @@ class PaymentProvenancePolicy:
         return {
             "invoice_id": invoice,
             "amount_minor": invoice,
-            "vendor": ArgumentRequirement("vendor.registry", f"vendor:{request.vendor}"),
+            # Scoped to the invoice, not to the vendor the request names: a genuine
+            # registry record about another invoice must not name this one's payee.
+            "vendor": ArgumentRequirement("vendor.registry", f"invoice:{request.invoice_id}"),
         }
 
 

@@ -96,7 +96,7 @@ class Receiver:
                     Entitlement(
                         "vendor-source",
                         "vendor.registry",
-                        f"vendor:{payload['vendor']}",
+                        f"invoice:{self.invoice_id}",
                         AUDIENCE,
                         IntegrityTier.TOOL_TRUSTED,
                     ),

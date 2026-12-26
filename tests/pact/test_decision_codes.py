@@ -30,6 +30,8 @@ REFUSAL_CODES = frozenset(
         "CAPABILITY_COVERAGE_FAILED",
         "CAPABILITY_WIDENING",
         "CHAIN_CONTINUITY_INVALID",
+        # The receiver's optional rule of one effect per record.
+        "EFFECT_ALREADY_RECORDED",
         "EPOCH_MISMATCH",
         "GRANT_CHAIN_EMPTY",
         "GRANT_EXPIRED",
@@ -101,8 +103,8 @@ def test_the_refusal_codes_in_the_source_are_exactly_the_pinned_set() -> None:
 def test_the_quoted_decision_code_count_is_derived_from_the_pinned_set() -> None:
     """The number the deck and the paper are allowed to quote."""
 
-    assert len(DECISION_CODES) == 41
-    assert len(REFUSAL_CODES) == 39
+    assert len(DECISION_CODES) == 42
+    assert len(REFUSAL_CODES) == 40
     assert not REFUSAL_CODES & OUTCOME_CODES
 
 

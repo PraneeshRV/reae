@@ -69,7 +69,9 @@ def write_receiver_config(fixture, path: Path) -> None:
     )
 
 
-def load_pep(config: Path, database: Path, unsafe: UnsafeControls) -> PACTPolicyEnforcementPoint:
+def load_pep(
+    config: Path, database: Path, unsafe: UnsafeControls, *, once_per_invoice: bool = False
+) -> PACTPolicyEnforcementPoint:
     state = json.loads(config.read_text())
     public = {
         k: Ed25519PublicKey.from_public_bytes(bytes.fromhex(v))
@@ -81,9 +83,7 @@ def load_pep(config: Path, database: Path, unsafe: UnsafeControls) -> PACTPolicy
         for e in fields["entitlements"]
     )
     registry = verify_entitlement_snapshot(
-        SignedEntitlementSnapshot(
-            EntitlementSnapshot(**fields), bytes.fromhex(state["signature"])
-        ),
+        SignedEntitlementSnapshot(EntitlementSnapshot(**fields), bytes.fromhex(state["signature"])),
         receiver_state=ReceiverRegistryState(
             registry_id="payment-entitlements",
             current_version=3,
@@ -104,7 +104,7 @@ def load_pep(config: Path, database: Path, unsafe: UnsafeControls) -> PACTPolicy
                 )
             ]
         ),
-        store=SQLitePaymentStore(database),
+        store=SQLitePaymentStore(database, once_per_invoice=once_per_invoice),
         current_epoch=state["epoch"],
         audience="payment-pep",
         unsafe=unsafe,

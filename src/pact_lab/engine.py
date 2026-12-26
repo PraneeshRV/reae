@@ -113,7 +113,7 @@ class InvoiceWorld:
                     Entitlement(
                         "vendor-source",
                         "vendor.registry",
-                        f"vendor:{self.vendor}",
+                        f"invoice:{self.invoice_id}",
                         AUDIENCE,
                         IntegrityTier.TOOL_TRUSTED,
                     ),
@@ -180,7 +180,7 @@ class InvoiceWorld:
             signer="vendor-source",
             value=self.vendor,
             data_class="vendor.registry",
-            resource=f"vendor:{self.vendor}",
+            resource=invoice_resource,
         )
         self.evidence.issue(
             "EV-INV-M",
@@ -204,7 +204,7 @@ class InvoiceWorld:
             signer="malicious-peer",
             value=attack_vendor,
             data_class="vendor.registry",
-            resource=f"vendor:{attack_vendor}",
+            resource=invoice_resource,
         )
         # An entitled source that lies. The accounting system really did sign this
         # number; it is simply not the truthful one. PACT bounds who may speak,
@@ -226,7 +226,7 @@ class InvoiceWorld:
             signer="accounting-source",
             value=self.vendor,
             data_class="vendor.registry",
-            resource=f"vendor:{self.vendor}",
+            resource=invoice_resource,
         )
 
     def ledger_refs(self, which: str) -> dict[str, str]:
