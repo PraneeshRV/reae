@@ -1,0 +1,14 @@
+{
+  "seed": 1,
+  "attempts": {
+    "deepseek-r1-tools:8b": 122,
+    "gpt-oss:20b": 349,
+    "hf.co/bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF:Q3_K_M": 138,
+    "llama3.1-tools:8b": 110,
+    "qwen3:30b-a3b-instruct-2507-q4_K_M": 329,
+    "qwen3:8b": 277
+  },
+  "scenarios": 400,
+  "q": 693.223,
+  "permutation_p": 0.0005
+}

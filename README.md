@@ -56,10 +56,9 @@ are optional and are reported as skipped when their tools are missing:
 | 1, 2, 4: attack families, removed checks, narrowing of grants | `scripts/guide_attack_matrix.py` | `results/guide/attack/` |
 | 3: four stacks that do not use this code | `scripts/guide_stacks.py` | `results/guide/stacks/` |
 | 5: cost | `scripts/guide_e7_cost.py`, `scripts/guide_e7_mcp.py` | `results/guide/cost/` |
-| 6: local language models as planners | `scripts/guide_e6.py`, `scripts/guide_e6_report.py` | `results/guide/e6/`, `results/guide/e6-closed/` |
+| 6: local language models as planners | `scripts/guide_e6.py`, `scripts/guide_e6_report.py`, `scripts/guide_e6_seed1.py` | `results/guide/e6/`, `results/guide/e6-closed/` |
 
-Studies 3, 5 and 6 need `requirements-stacks.txt`. Study 6 also needs [Ollama](https://ollama.com), and some of its
-models are still running. Its
+Studies 3, 5 and 6 need `requirements-stacks.txt`. Study 6 also needs [Ollama](https://ollama.com). Its
 [protocol](docs/pact/E6_PROTOCOL.md) was written before the first reported episode, and every later
 change is a dated amendment.
 
